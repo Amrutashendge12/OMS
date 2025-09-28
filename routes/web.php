@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\admin\UserController;
+
+use App\Http\Controllers\Auth\RegisterController;
+Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('register', [RegisterController::class, 'register']);
+
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+Auth::routes();
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::middleware(['auth'])->group(function () {
+    Route::get('dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+       
+        Route::get('/profile/index', [ProfileController::class, 'myProfile'])->name('profile.index');
+        Route::get('/profile/edit', [ProfileController::class, 'editProfile'])->name('profile.edit');
+        Route::post('/profile/update', [ProfileController::class, 'updateProfile'])->name('profile.update');
+        Route::get('/users/inactive', [UserController::class, 'inactive'])->name('users.inactive');
+        Route::post('/users/{id}/activate', [UserController::class, 'activate'])->name('users.activate');
+        Route::resource('users', UserController::class);
+       
+    });
+
