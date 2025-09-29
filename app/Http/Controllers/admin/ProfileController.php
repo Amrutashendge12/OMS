@@ -33,12 +33,21 @@ class ProfileController extends Controller
             'profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
+        // Handle profile image upload same as store/update
         if ($request->hasFile('profile')) {
-            $path = $request->file('profile')->store('profiles', 'public');
-            $validated['profile'] = $path;
+            $profile = $request->file('profile');
+
+            // Delete old profile if exists
+            if ($user->profile && file_exists(public_path($user->profile))) {
+                unlink(public_path($user->profile));
+            }
+
+            $path = time() . '_' . $profile->getClientOriginalName();
+            $profile->move(public_path('uploads/profile'), $path);
+            $validated['profile'] = 'uploads/profile/' . $path;
         }
 
-        // 🔍 Check if anything has changed
+        // Check if any changes exist
         $changes = array_diff_assoc($validated, $user->only(array_keys($validated)));
 
         if (!empty($changes)) {
@@ -46,8 +55,9 @@ class ProfileController extends Controller
             return redirect()->back()->with('success', 'Profile updated successfully.');
         }
 
-        return redirect()->back(); // No flash message
+        return redirect()->back(); // No changes made
     }
+
 
 }
 
