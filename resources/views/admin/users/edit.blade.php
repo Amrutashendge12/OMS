@@ -84,7 +84,7 @@
 
                             @if ($user->profile)
                                 <div class="mt-2">
-                                    <img src="{{ asset('storage/' . $user->profile) }}" width="100" class="rounded border" alt="Current Image">
+                                    <img src="{{ asset($user->profile) }}" width="100" class="rounded border" alt="Current Image">
                                 </div>
                             @endif
                         </div>
