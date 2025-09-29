@@ -56,7 +56,7 @@
 												<!-- Image -->
 												<div class="avatar avatar-md">
                                                      @if ($user->profile)
-													<img src="{{ asset('storage/' . $user->profile) }}" class="rounded-circle" alt="">
+													<img src="{{ asset($user->profile) }}" class="rounded-circle" alt="">
                                                      @else
                                                         <span class="text-muted">No Image</span>
                                                     @endif
