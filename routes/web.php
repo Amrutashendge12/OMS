@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\admin\UserController;
+use App\Http\Controllers\admin\ProfileController;
 
 use App\Http\Controllers\Auth\RegisterController;
 Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
