@@ -49,8 +49,10 @@ class UserController extends Controller
 
         // Handle profile image
         if ($request->hasFile('profile')) {
-            $path = $request->file('profile')->store('profiles', 'public');
-            $validated['profile'] = $path;
+            $profile = $request->file('profile');
+            $path = time() . '_' . $profile->getClientOriginalName();
+            $profile->move(public_path('uploads/profile'), $path);
+            $validated['profile'] = 'uploads/profile/' . $path;
         }
 
         // Hash password
@@ -105,16 +107,22 @@ class UserController extends Controller
             'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        $user->fill($validated);
-
-        // Handle profile image
+        // Handle profile image upload (same as store method)
         if ($request->hasFile('profile')) {
-            if ($user->profile && Storage::disk('public')->exists($user->profile)) {
-                Storage::disk('public')->delete($user->profile);
+            $profile = $request->file('profile');
+
+            // Optional: delete old profile if exists
+            if ($user->profile && file_exists(public_path($user->profile))) {
+                unlink(public_path($user->profile));
             }
-            $user->profile = $request->file('profile')->store('profiles', 'public');
+
+            $path = time() . '_' . $profile->getClientOriginalName();
+            $profile->move(public_path('uploads/profile'), $path);
+            $validated['profile'] = 'uploads/profile/' . $path;
         }
 
+        // Fill user data and save
+        $user->fill($validated);
         $user->save();
 
         return redirect()->route('users.index')->with('success', 'User updated successfully.');
