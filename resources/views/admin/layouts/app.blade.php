@@ -152,7 +152,7 @@
                             id="collapseUsers" data-bs-parent="#navbar-sidebar">
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('users.index') ? 'active' : '' }}" 
-                                  href="{{ route('users.index') }}">Active Users</a>
+                                  href="{{ route('users.index') }}">All Active Users</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('users.inactive') ? 'active' : '' }}" 
@@ -160,7 +160,7 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('users.create') ? 'active' : '' }}" 
-                                  href="{{ route('users.create') }}">Add Users</a>
+                                  href="{{ route('users.create') }}">Add New Users</a>
                             </li>
                         </ul>
                     </li>
