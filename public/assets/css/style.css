@@ -10810,6 +10810,16 @@ textarea.form-control-lg {
   background-color: rgba(var(--bs-warning-rgb), var(--bs-bg-opacity)) !important;
 }
 
+.bg-pink {
+  --bs-bg-opacity: 1;
+  background-color:#F527B7;
+}
+
+.bg-green {
+  --bs-bg-opacity: 1;
+  background-color:#27F579;
+}
+
 .bg-danger {
   --bs-bg-opacity: 1;
   background-color: rgba(var(--bs-danger-rgb), var(--bs-bg-opacity)) !important;
