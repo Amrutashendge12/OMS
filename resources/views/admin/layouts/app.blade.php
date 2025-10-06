@@ -165,25 +165,26 @@
                         </ul>
                     </li>
 
-                    @elseif(Auth::check() && Auth::user()->role === 'admin')
-                    <li class="nav-item">
-                        <a class="" 
+                  @elseif(Auth::check() && Auth::user()->role === 'admin')
+                  <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('hrs.*') ? '' : 'collapsed' }}" 
                           data-bs-toggle="collapse" 
-                          href="#collapseCompanies" 
+                          href="#collapseHrs" 
                           role="button" 
-                          aria-expanded="" 
-                          aria-controls="collapseCompanies">
-                            <i class="bi bi-building fa-fw me-2"></i>Companies
+                          aria-expanded="{{ request()->routeIs('hrs.*') ? 'true' : 'false' }}" 
+                          aria-controls="collapseHrs">
+                            <i class="bi bi-people-fill fa-fw me-2"></i>HRS
                         </a>
-                        <ul class="nav collapse flex-column " 
-                            id="collapseCompanies" data-bs-parent="#navbar-sidebar">
+                        <ul class="nav collapse flex-column {{ request()->routeIs('hrs.*') ? 'show' : '' }}" 
+                            id="collapseHrs" data-bs-parent="#navbar-sidebar">
                             <li class="nav-item">
-                                <a class="nav-link " 
-                                  href="">All Companies</a>
+                                <a class="nav-link {{ request()->routeIs('hrs.index') ? 'active' : '' }}" 
+                                  href="{{ route('hrs.index') }}">All Active HRS</a>
                             </li>
+                           
                             <li class="nav-item">
-                                <a class="nav-link " 
-                                  href="">Add Company</a>
+                                <a class="nav-link {{ request()->routeIs('hrs.create') ? 'active' : '' }}" 
+                                  href="{{ route('hrs.create') }}">Add New HRS</a>
                             </li>
                         </ul>
                     </li>
@@ -201,11 +202,11 @@
                             id="collapseCompanies" data-bs-parent="#navbar-sidebar">
                             <li class="nav-item">
                                 <a class="nav-link " 
-                                  href="">All Emaployee</a>
+                                  href="">All Employee</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link " 
-                                  href="">Add Emaployee</a>
+                                  href="">Add Employee</a>
                             </li>
                         </ul>
                     </li>
