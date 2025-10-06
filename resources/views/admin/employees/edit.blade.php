@@ -1,0 +1,105 @@
+@extends('admin.layouts.app')
+
+@section('content')
+<div class="page-content">
+    <div class="page-content-wrapper border">
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="h3">Edit Employee</h1>
+            </div>
+        </div>
+
+        <div class="card bg-transparent">
+            <div class="card-body">
+                <form action="{{ route('employees.update', $employee->employee_id) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Full Name</label>
+                            <input type="text" name="name" value="{{ old('name', $employee->user->name) }}" class="form-control">
+                            @error('name') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Email</label>
+                            <input type="email" name="email" value="{{ old('email', $employee->user->email) }}" class="form-control">
+                            @error('email') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Mobile No</label>
+                            <input type="text" name="mobile_no" value="{{ old('mobile_no', $employee->user->mobile_no) }}" class="form-control">
+                            @error('mobile_no') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Gender</label>
+                            <select name="gender" class="form-control">
+                                <option value="">Select</option>
+                                <option value="male" {{ strtolower(old('gender', $employee->user->gender)) == 'male' ? 'selected' : '' }}>Male</option>
+                                <option value="female" {{ strtolower(old('gender', $employee->user->gender)) == 'female' ? 'selected' : '' }}>Female</option>
+                                <option value="other" {{ strtolower(old('gender', $employee->user->gender)) == 'other' ? 'selected' : '' }}>Other</option>
+                            </select>
+                            @error('gender') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Address</label>
+                            <textarea name="address" class="form-control">{{ old('address', $employee->user->address) }}</textarea>
+                            @error('address') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Education</label>
+                            <input type="text" name="education" value="{{ old('education', $employee->user->education) }}" class="form-control">
+                            @error('education') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Role</label>
+                            <select class="form-select" name="role">
+                                <option value="">Select Role</option>
+                                <option value="admin" {{ old('role', $employee->user->role) == 'admin' ? 'selected' : '' }}>Admin</option>
+                                <option value="trainer" {{ old('role', $employee->user->role) == 'trainer' ? 'selected' : '' }}>Trainer</option>
+                                <option value="employee" {{ old('role', $employee->user->role) == 'employee' ? 'selected' : '' }}>employee</option>
+                            </select>
+                            @error('role') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Status</label>
+                            <select name="status" class="form-control">
+                                <option value="1" {{ old('status', $employee->user->status) == 1 ? 'selected' : '' }}>Active</option>
+                                <option value="0" {{ old('status', $employee->user->status) == 0 ? 'selected' : '' }}>Inactive</option>
+                            </select>
+                            @error('status') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Profile Image</label>
+                            <input type="file" name="profile" class="form-control">
+                            @error('profile') <div class="text-danger">{{ $message }}</div> @enderror
+
+                            @if ($employee->user->profile)
+                                <div class="mt-2">
+                                    <img src="{{ asset($employee->user->profile) }}" width="100" class="rounded border" alt="Current Image">
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">Update</button>
+                        <a href="{{ route('employees.index') }}" class="btn btn-secondary">Back</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+@endsection
