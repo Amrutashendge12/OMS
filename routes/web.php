@@ -1,10 +1,12 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\admin\HrController;
-
+use App\Http\Controllers\admin\EmployeeController;
 use App\Http\Controllers\admin\ProfileController;
 
 use App\Http\Controllers\Auth\RegisterController;
@@ -27,5 +29,6 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/users/{id}/activate', [UserController::class, 'activate'])->name('users.activate');
         Route::resource('users', UserController::class);
         Route::resource('hrs', HrController::class);
+        Route::resource('employees', EmployeeController::class);
     });
 

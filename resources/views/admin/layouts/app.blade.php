@@ -186,8 +186,36 @@
                                 <a class="nav-link {{ request()->routeIs('hrs.create') ? 'active' : '' }}" 
                                   href="{{ route('hrs.create') }}">Add New HRS</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('employees.index') ? 'active' : '' }}" 
+                                  href="{{ route('employees.index') }}">All Active Employee</a>
+                            </li>
                         </ul>
                     </li>
+                    @elseif(Auth::check() && Auth::user()->role === 'hr')
+                  <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('employees.*') ? '' : 'collapsed' }}" 
+                          data-bs-toggle="collapse" 
+                          href="#collapseEmp" 
+                          role="button" 
+                          aria-expanded="{{ request()->routeIs('employees.*') ? 'true' : 'false' }}" 
+                          aria-controls="collapseEmp">
+                            <i class="bi bi-people-fill fa-fw me-2"></i>Employees
+                        </a>
+                        <ul class="nav collapse flex-column {{ request()->routeIs('employees.*') ? 'show' : '' }}" 
+                            id="collapseEmp" data-bs-parent="#navbar-sidebar">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('employees.index') ? 'active' : '' }}" 
+                                  href="{{ route('employees.index') }}">All Active Employee</a>
+                            </li>
+                           
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('employees.create') ? 'active' : '' }}" 
+                                  href="{{ route('employees.create') }}">Add New Employee</a>
+                            </li>
+                        </ul>
+                    </li>
+                  
                     @elseif(Auth::check() && Auth::user()->role === 'company_owner')
                     <li class="nav-item">
                         <a class="" 

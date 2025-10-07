@@ -62,9 +62,9 @@
                             <label>Role</label>
                             <select class="form-select" name="role">
                                 <option value="">Select Role</option>
-                                <option value="admin" {{ old('role', $employee->user->role) == 'admin' ? 'selected' : '' }}>Admin</option>
-                                <option value="trainer" {{ old('role', $employee->user->role) == 'trainer' ? 'selected' : '' }}>Trainer</option>
-                                <option value="employee" {{ old('role', $employee->user->role) == 'employee' ? 'selected' : '' }}>employee</option>
+                                <option value="branch_manager" {{ old('role', $employee->user->role) == 'branch_manager' ? 'selected' : '' }}>Branch Manager</option>
+                                <option value="teamleader" {{ old('role', $employee->user->role) == 'teamleader' ? 'selected' : '' }}>Team Leader</option>
+                                <option value="employee" {{ old('role', $employee->user->role) == 'employee' ? 'selected' : '' }}>Employee</option>
                             </select>
                             @error('role') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
