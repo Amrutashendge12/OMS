@@ -2,36 +2,45 @@
 
 
 namespace App\Http\Controllers\Admin;
+use Illuminate\Support\Facades\DB;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Models\Hr;
 use App\Models\Employee;
+
 class EmployeeController extends Controller
 {
     /**
      * Display a listing of the resource.
-     */
-   public function index(Request $request)
+    */
+    public function index(Request $request)
     {
         $user = Auth::user();
 
-        // Allow Admin and HR both
-        if (!in_array($user->role, ['admin', 'hr'])) {
-            abort(403, 'Unauthorized Access');
+        $query = Employee::with(['user', 'hr']);
+
+        if ($user->role === 'admin') {
+            $hrIds = Hr::where('owner_id', $user->id)->pluck('user_id'); // FIXED
+
+            if ($hrIds->isNotEmpty()) {
+                $query->whereIn('hr_id', $hrIds);
+            } else {
+                $query->whereNull('employee_id');
+            }
+        } elseif ($user->role === 'hr') {
+            $query->where('hr_id', $user->id);
         }
 
-        $query = Employee::with('user');
-
-        // 🔍 Optional search
         if ($request->filled('search')) {
             $search = $request->search;
             $query->whereHas('user', function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('mobile_no', 'like', "%{$search}%");
+                ->orWhere('email', 'like', "%{$search}%")
+                ->orWhere('mobile_no', 'like', "%{$search}%");
             });
         }
 
@@ -40,22 +49,73 @@ class EmployeeController extends Controller
         return view('admin.employees.index', compact('employees'));
     }
 
-
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+   public function create()
     {
-        //
+                return view('admin.employees.create');
+
     }
+
 
     /**
      * Store a newly created resource in storage.
-     */
+    */
     public function store(Request $request)
     {
-        //
+        $validRoles = ['employee', 'teamleader', 'branch_manager'];
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:150',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:6|confirmed',
+            'gender' => 'nullable|in:male,female,other',
+            'mobile_no' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:255',
+            'education' => 'nullable|string|max:255',
+            'role' => 'required|in:' . implode(',', $validRoles),
+            'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+        // Handle profile image
+        if ($request->hasFile('profile')) {
+            $file = $request->file('profile');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/profile'), $filename);
+            $validated['profile'] = 'uploads/profile/' . $filename;
+        }
+
+        $validated['password'] = Hash::make($validated['password']);
+        $validated['status'] = 1;
+
+        DB::transaction(function () use ($validated, $validRoles) {
+            $authUser = Auth::user();
+
+            $role = in_array($validated['role'], $validRoles) ? $validated['role'] : 'employee';
+
+            $user = User::create(array_merge($validated, ['role' => $role]));
+
+            $hrId = null;
+            if ($authUser->role === 'hr') {
+                $hrId = $authUser->id;
+            } elseif ($authUser->role === 'admin') {
+                $firstHr = User::where('role', 'hr')->first();
+                $hrId = $firstHr ? $firstHr->id : null;
+            }
+
+            Employee::create([
+                'user_id' => $user->id,
+                'company_id' => $authUser->id,
+                'hr_id' => $hrId,
+            ]);
+        });
+
+        return redirect()->route('employees.index')
+                        ->with('success', 'Employee created successfully.');
     }
+
+
 
     /**
      * Display the specified resource.
@@ -68,24 +128,101 @@ class EmployeeController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        // Find the employee with related user info
+        $employee = Employee::with('user', 'hr')->findOrFail($id);
+
+    
+        return view('admin.employees.edit', compact('employee'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+   public function update(Request $request, $id)
     {
-        //
+        $employee = Employee::with('user')->findOrFail($id);
+
+        // Validate input
+        $validated = $request->validate([
+            'name' => 'required|string|max:150',
+            'email' => 'required|email|unique:users,email,' . $employee->user->id,
+            'password' => 'nullable|min:6|confirmed',
+            'gender' => 'nullable|in:male,female,other',
+            'mobile_no' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:255',
+            'education' => 'nullable|string|max:255',
+            'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'role' => 'required|in:employee,teamleader,branch_manager',
+            'hr_id' => 'nullable|exists:users,id',
+        ]);
+
+        // Handle profile image upload
+        if ($request->hasFile('profile')) {
+            $file = $request->file('profile');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/profile'), $filename);
+            $validated['profile'] = 'uploads/profile/' . $filename;
+        }
+
+        // Update user
+        $user = $employee->user;
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->gender = $validated['gender'] ?? $user->gender;
+        $user->mobile_no = $validated['mobile_no'] ?? $user->mobile_no;
+        $user->address = $validated['address'] ?? $user->address;
+        $user->education = $validated['education'] ?? $user->education;
+        $user->role = $validated['role']; // <-- Update role
+
+        if (!empty($validated['password'])) {
+            $user->password = Hash::make($validated['password']);
+        }
+
+        if (!empty($validated['profile'])) {
+            $user->profile = $validated['profile'];
+        }
+
+        $user->save();
+
+        // Update employee record (especially hr_id)
+        $employee->update([
+            'hr_id' => $validated['hr_id'] ?? $employee->hr_id,
+        ]);
+
+        return redirect()->route('employees.index')
+                        ->with('success', 'Employee updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+   public function destroy(string $id)
     {
-        //
+        $user = Auth::user();
+
+        // Allow only Admin and HR to delete employees
+        if (!in_array($user->role, ['admin', 'hr'])) {
+            abort(403, 'Unauthorized Access');
+        }
+
+        $employee = Employee::findOrFail($id);
+
+        // HR can delete only their own employees
+        if ($user->role === 'hr' && $employee->hr_id !== $user->id) {
+            abort(403, 'You can only delete your assigned employees');
+        }
+
+        // Optional: delete related user record (if exists)
+        if ($employee->user) {
+            $employee->user->delete();
+        }
+
+        // Delete employee record
+        $employee->delete();
+
+        return redirect()->back()->with('success', 'Employee deleted successfully.');
     }
+
 }

@@ -56,11 +56,14 @@
                             @error('education') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
 
+                        
                         <div class="col-md-6 mb-3">
                             <label>Role</label>
                             <select class="form-select" name="role">
                                 <option value="">Select Role</option>
-                                <option value="hr" {{ old('role') == 'hr' ? 'selected' : '' }}>Employee</option>
+                                <option value="employee" {{ old('role') == 'employee' ? 'selected' : '' }}>Employee</option>
+                                <option value="teamleader" {{ old('role') == 'teamleader' ? 'selected' : '' }}>Team Leader</option>
+                                <option value="branch_manager" {{ old('role') == 'branch_manager' ? 'selected' : '' }}>Branch Manager</option>
                             </select>
                             @error('role') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
