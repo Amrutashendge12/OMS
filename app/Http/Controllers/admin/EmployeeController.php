@@ -76,6 +76,9 @@ class EmployeeController extends Controller
             'education' => 'nullable|string|max:255',
             'role' => 'required|in:' . implode(',', $validRoles),
             'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'designation' => 'required|string|max:150',
+            'salary' => 'required|numeric|min:0',
+            'join_date' => 'required|date|after_or_equal:today', // ← only today or future
         ]);
 
         // Handle profile image
@@ -108,6 +111,9 @@ class EmployeeController extends Controller
                 'user_id' => $user->id,
                 'company_id' => $authUser->id,
                 'hr_id' => $hrId,
+                'designation' => $validated['designation'],
+                'salary' => $validated['salary'],
+                'join_date' => $validated['join_date'],
             ]);
         });
 
@@ -156,6 +162,9 @@ class EmployeeController extends Controller
             'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'role' => 'required|in:employee,teamleader,branch_manager',
             'hr_id' => 'nullable|exists:users,id',
+             'designation' => 'required|string|max:150',
+            'salary' => 'required|numeric|min:0',
+            'join_date' => 'required|date',
         ]);
 
         // Handle profile image upload
@@ -189,6 +198,9 @@ class EmployeeController extends Controller
         // Update employee record (especially hr_id)
         $employee->update([
             'hr_id' => $validated['hr_id'] ?? $employee->hr_id,
+            'designation' => $validated['designation'],
+            'salary' => $validated['salary'],
+            'join_date' => $validated['join_date'],
         ]);
 
         return redirect()->route('employees.index')
