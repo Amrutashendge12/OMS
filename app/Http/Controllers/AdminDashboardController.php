@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\User;
+use App\Models\Hr;
+use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -10,10 +12,15 @@ class AdminDashboardController extends Controller
     /**
      * Display a listing of the resource.
      */
+
     public function index(Request $request)
     {
-        
-        return view('admin.dashboard');
+        $adminCount = \App\Models\User::where('role', 'admin')->count();
+        $hrCount = \App\Models\User::where('role', 'hr')->count();
+        $employeeCount = \App\Models\User::where('role', 'employee')->count();
+
+        return view('admin.dashboard',compact('adminCount','hrCount','employeeCount')
+);
     }
 
     /**
