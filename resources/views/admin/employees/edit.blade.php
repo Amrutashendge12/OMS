@@ -57,14 +57,35 @@
                             <input type="text" name="education" value="{{ old('education', $employee->user->education) }}" class="form-control">
                             @error('education') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
+  
+                         <!--  Designation -->
+                        <div class="col-md-4 mb-3">
+                            <label>Designation</label>
+                            <input type="text" name="designation" value="{{ old('designation', $employee->designation) }}" class="form-control" required>
+                            @error('designation') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <!-- Salary -->
+                        <div class="col-md-4 mb-3">
+                            <label>Salary</label>
+                            <input type="number" name="salary" value="{{ old('salary', $employee->salary) }}" class="form-control" step="0.01" required>
+                            @error('salary') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <!-- Join Date -->
+                        <div class="col-md-4 mb-3">
+                            <label>Join Date</label>
+                            <input type="date" name="join_date" value="{{ old('join_date', $employee->join_date) }}" min="{{ date('Y-m-d') }}" class="form-control" required>
+                            @error('join_date') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
 
                         <div class="col-md-6 mb-3">
                             <label>Role</label>
                             <select class="form-select" name="role">
                                 <option value="">Select Role</option>
-                                <option value="admin" {{ old('role', $employee->user->role) == 'admin' ? 'selected' : '' }}>Admin</option>
-                                <option value="trainer" {{ old('role', $employee->user->role) == 'trainer' ? 'selected' : '' }}>Trainer</option>
-                                <option value="employee" {{ old('role', $employee->user->role) == 'employee' ? 'selected' : '' }}>employee</option>
+                                <option value="branch_manager" {{ old('role', $employee->user->role) == 'branch_manager' ? 'selected' : '' }}>Branch Manager</option>
+                                <option value="teamleader" {{ old('role', $employee->user->role) == 'teamleader' ? 'selected' : '' }}>Team Leader</option>
+                                <option value="employee" {{ old('role', $employee->user->role) == 'employee' ? 'selected' : '' }}>Employee</option>
                             </select>
                             @error('role') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>

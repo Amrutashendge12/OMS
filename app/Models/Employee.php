@@ -15,6 +15,9 @@ class Employee extends Model
     // Custom primary key
     protected $primaryKey = 'employee_id';
 
+    public $timestamps = false; // or false if no updated_at column
+
+
     protected $fillable = [
         'user_id',
         'company_id',

@@ -56,11 +56,31 @@
                             @error('education') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
 
+                       <div class="col-md-4 mb-3">
+                            <label>Designation</label>
+                            <input type="text" name="designation" value="{{ old('designation') }}" class="form-control" required>
+                            @error('designation') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Salary</label>
+                            <input type="number" name="salary" value="{{ old('salary') }}" class="form-control" step="0.01" required>
+                            @error('salary') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                       <div class="col-md-4 mb-3">
+                             <label>Join Date</label>
+                             <input type="date" name="join_date" value="{{ old('join_date', date('Y-m-d')) }}" min="{{ date('Y-m-d') }}"  class="form-control" required>
+                              @error('join_date') <div class="text-danger">{{ $message }}</div>  @enderror
+                        </div>
+
                         <div class="col-md-6 mb-3">
                             <label>Role</label>
                             <select class="form-select" name="role">
                                 <option value="">Select Role</option>
-                                <option value="hr" {{ old('role') == 'hr' ? 'selected' : '' }}>Employee</option>
+                                <option value="employee" {{ old('role') == 'employee' ? 'selected' : '' }}>Employee</option>
+                                <option value="teamleader" {{ old('role') == 'teamleader' ? 'selected' : '' }}>Team Leader</option>
+                                <option value="branch_manager" {{ old('role') == 'branch_manager' ? 'selected' : '' }}>Branch Manager</option>
                             </select>
                             @error('role') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
