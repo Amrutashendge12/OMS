@@ -19,7 +19,7 @@
       <div class="d-flex justify-content-between align-items-center">
 		<!-- Digit -->
          <div>
-            <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="0" data-purecounter-end="1958" data-purecounter-delay="200">0</h2>
+            <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="{{$adminCount}}" data-purecounter-end="{{$adminCount}}" data-purecounter-delay="200">{{$adminCount}}</h2>
             <span class="mb-0 h6 fw-light">Company Admin</span>
          </div>
          <!-- Icon -->
@@ -49,7 +49,7 @@
    <div class="card card-body bg-warning bg-opacity-15 p-4 h-100">
       <div class="d-flex justify-content-between align-items-center">
          <div>
-            <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="0" data-purecounter-end="1958" data-purecounter-delay="200">0</h2>
+            <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="{{$hrCount}}" data-purecounter-end="{{$hrCount}}" data-purecounter-delay="200">{{$hrCount}}</h2>
             <span class="mb-0 h6 fw-light">Total number of hr</span>
          </div>
          <!-- Icon -->
@@ -64,7 +64,7 @@
       <div class="d-flex justify-content-between align-items-center">
          <!-- Digit -->
          <div>
-            <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="0" data-purecounter-end="1600"	data-purecounter-delay="200">0</h2>
+            <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="{{$employeeCount}}" data-purecounter-end="{{$employeeCount}}"	data-purecounter-delay="200">{{$employeeCount}}</h2>
             <span class="mb-0 h6 fw-light">Total number of employee</span>
          </div>
          <!-- Icon -->
@@ -131,35 +131,13 @@
                <div class="d-sm-flex">
                   <!-- Avatar -->
                   <div class="avatar avatar-md flex-shrink-0">
-                     <!-- Super Admin Avatar -->
-                    <img class="avatar-img rounded-circle" src="assets/images/admin.png" alt="avatar">
+                     <img class="avatar-img rounded-circle" src="assets\images\avatar\download (5).png" alt="avatar">
                   </div>
                   <!-- Info -->
                   <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                     <h6 class="mb-0"><a href="#" class="stretched-link">Super Admin</a></h6>
-                     <p class="mb-0">Ticket #760 from John Carter for Technical Support</p>
-                     <span class="small">5 hour ago</span>
-                  </div>
-               </div>
-            </div>
-            <!-- Ticket item END -->
-			 
-            <hr><!-- Divider -->
-
-            <!-- Ticket item START -->
-            <div class="d-flex justify-content-between position-relative">
-               <div class="d-sm-flex">
-                  <!-- Avatar -->
-                  <div class="avatar avatar-md flex-shrink-0">
-                     <div class="avatar-img rounded-circle bg-purple bg-opacity-10">
-                        <span class="text-purple position-absolute top-50 start-50 translate-middle fw-bold">DB</span>
-                     </div>
-                  </div>
-                  <!-- Info -->
-                  <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                     <h6 class="mb-0"><a href="#" class="stretched-link">Dennis Barrett</a></h6>
-                     <p class="mb-0">Comment from Billy Vasquez on ticket #659</p>
-                     <span class="small">8 hour ago</span>
+                     <h6 class="mb-0"><a href="#" class="stretched-link">Shyam</a></h6>
+                     <p class="mb-0">Comment from  shyam on ticket #018</p>
+                     <span class="small">1 hour ago</span>
                   </div>
                </div>
             </div>
@@ -172,13 +150,13 @@
                <div class="d-sm-flex">
                   <!-- Avatar -->
                   <div class="avatar avatar-md flex-shrink-0">
-                     <div class="avatar-img rounded-circle bg-orange bg-opacity-10">
-                        <span class="text-orange position-absolute top-50 start-50 translate-middle fw-bold">WB</span>
-                     </div>
+                      <div class="avatar avatar-md flex-shrink-0">
+                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (2).png" alt="avatar">
+                      </div>
                   </div>
                   <!-- Info -->
                   <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                     <h6 class="mb-0"><a href="#" class="stretched-link">Dennis Barrett</a></h6>
+                     <h6 class="mb-0"><a href="#" class="stretched-link">admin1</a></h6>
                      <p class="mb-0"><b>StackBros</b> assign you a new ticket for <b>Eduport theme</b></p>
                      <span class="small">5 hour ago</span>
                   </div>
@@ -197,7 +175,7 @@
                   </div>
                   <!-- Info -->
                   <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                     <h6 class="mb-0"><a href="#" class="stretched-link">Dennis Barrett</a></h6>
+                     <h6 class="mb-0"><a href="#" class="stretched-link">admin12</a></h6>
                      <p class="mb-0">Thanks for contact us with your issues.</p>
                      <span class="small">9 hour ago</span>
                   </div>
@@ -357,8 +335,9 @@
    <div class="col-lg-6 col-xxl-4">
       <div class="card shadow h-100">
          <!-- Card header -->
-         <div class="card-header border-bottom p-4">
-            <h5 class="card-header-title">HR List</h5>
+         <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
+            <h5 class="card-header-title">Hr List</h5>
+            <a href="#" class="btn btn-link p-0 mb-0">View all</a>
          </div>
 
          <!-- Card body START -->
@@ -368,11 +347,13 @@
                <!-- Notice Board item START -->
                <div class="d-flex justify-content-between position-relative">
                   <div class="d-sm-flex">
-                     <div class="icon-lg bg-purple bg-opacity-10 text-purple rounded-2 flex-shrink-0"><i class="fas fa-user-tie fs-5"></i></div>
+                     <div class="avatar avatar-md flex-shrink-0">
+                        <img class="avatar-img rounded-circle" src="assets/images/avatar/04.jpg" alt="avatar">
+                     </div>
                      <!-- Info -->
                      <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">Siddharth Verma</a></h6>
-                        <p class="mb-0">TechNova Solutions</p>
+                        <h6 class="mb-0"><a href="#" class="stretched-link">hr1</a></h6>
+                        <p class="mb-0">Eternal high-tech</p>
 
                      </div>
                   </div>
@@ -384,10 +365,12 @@
                <!-- Notice Board item START -->
                <div class="d-flex justify-content-between position-relative">
                   <div class="d-sm-flex">
-                     <div class="icon-lg bg-purple bg-opacity-10 text-purple rounded-2 flex-shrink-0"><i class="fas fa-user-tie fs-5"></i></div>
+                     <div class="avatar avatar-md flex-shrink-0">
+                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (2).png" alt="avatar">
+                      </div>
                      <!-- Info -->
                      <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">Rahul Sharma</a></h6>
+                        <h6 class="mb-0"><a href="#" class="stretched-link">hr2</a></h6>
                         <p class="mb-0">Infinite Softwares</p>
 
 					</div>
@@ -400,10 +383,12 @@
                <!-- Notice Board item START  -->
                <div class="d-flex justify-content-between position-relative">
                   <div class="d-sm-flex">
-                     <div class="icon-lg bg-purple bg-opacity-10 text-purple rounded-2 flex-shrink-0"><i class="fas fa-user-tie fs-5"></i></div>
+                     <div class="avatar avatar-md flex-shrink-0">
+                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (3).png" alt="avatar">
+                      </div>
                      <!-- Info -->
                      <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">Anjali Patil</a></h6>
+                        <h6 class="mb-0"><a href="#" class="stretched-link">hr3</a></h6>
                         <p class="mb-0">QuantumSoft Technologies</p>
 
                      </div>
@@ -413,45 +398,91 @@
 
                <hr>
                <!-- Divider -->
-               <!-- Notice Board item START  -->
+               
+
+               <!-- Card body END -->
+
+               
+               <!-- Card footer START -->
+            </div>
+         </div>
+         <!-- Notice Board END -->
+         <!-- Traffic sources START -->
+         <!-- Traffic sources END -->
+      </div>
+      <!-- Top listed Cards END -->
+   </div>
+
+ <div class="col-lg-6 col-xxl-4">
+      <div class="card shadow h-100">
+         <!-- Card header -->
+         <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
+            <h5 class="card-header-title">Employee List</h5>
+            <a href="#" class="btn btn-link p-0 mb-0">View all</a>
+         </div>
+
+         <!-- Card body START -->
+         <div class="card-body p-4">
+            <div class="custom-scrollbar h-300px">
+
+                <!-- Notice Board item START  -->
                <div class="d-flex justify-content-between position-relative">
                   <div class="d-sm-flex">
-                     <div class="icon-lg bg-purple bg-opacity-10 text-purple rounded-2 flex-shrink-0"><i class="fas fa-user-tie fs-5"></i></div>
+                     <div class="avatar avatar-md flex-shrink-0">
+                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (3).png" alt="avatar">
+                      </div>
                      <!-- Info -->
                      <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">Vikram Rao</a></h6>
-                        <p class="mb-0">CloudEdge Solutions</p>
+                        <h6 class="mb-0"><a href="#" class="stretched-link">emp1</a></h6>
+                        <p class="mb-0">Eternal High-tech</p>
 
                      </div>
                   </div>
                </div>
                <!-- Notice Board item END -->
+
                <hr>
                <!-- Divider -->
-               <!-- Notice Board item START  -->
+                <!-- Notice Board item START  -->
                <div class="d-flex justify-content-between position-relative">
                   <div class="d-sm-flex">
-                     <div class="icon-lg bg-purple bg-opacity-10 text-purple rounded-2 flex-shrink-0"><i class="fas fa-user-tie fs-5"></i></div>
+                     <div class="avatar avatar-md flex-shrink-0">
+                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (2).png" alt="avatar">
+                      </div>
                      <!-- Info -->
                      <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">Neha Choudhary</a></h6>
-                        <p class="mb-0">AlphaCore Technologies</p>
+                        <h6 class="mb-0"><a href="#" class="stretched-link">emp2</a></h6>
+                        <p class="mb-0">Qspider Technologies</p>
+
                      </div>
                   </div>
                </div>
+               <!-- Notice Board item END -->
+
+               <hr>
+               <!-- Divider -->
+                 <!-- Notice Board item START  -->
+               <div class="d-flex justify-content-between position-relative">
+                  <div class="d-sm-flex">
+                     <div class="avatar avatar-md flex-shrink-0">
+                        <img class="avatar-img rounded-circle" src="assets\images\avatar\images (3).jpeg"alt="avatar">
+                      </div>
+                     <!-- Info -->
+                     <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
+                        <h6 class="mb-0"><a href="#" class="stretched-link">emp3</a></h6>
+                        <p class="mb-0">Wipro</p>
+
+                     </div>
+                  </div>
+               </div>
+               <!-- Notice Board item END -->
+
+               <hr>
+               <!-- Divider -->
+
                <!-- Card body END -->
 
-               <!-- Card footer START -->
-               <div class="card-footer border-top">
-                  <div class="alert alert-success d-flex align-items-center mb-0 py-2">
-                     <div>
-                        <small class="mb-0">45 more notices listed</small>
-                     </div>
-                     <div class="ms-auto">
-                        <a class="btn btn-sm btn-success-soft mb-0" href="#!"> View all </a>
-                     </div>
-                  </div>
-               </div>
+               
                <!-- Card footer START -->
             </div>
          </div>
@@ -462,7 +493,9 @@
       <!-- Top listed Cards END -->
    </div>
 </div>
-<div class="row g-4>
+
+<!-- Dashboard Analytics Section -->
+<div class="row g-4 mb-4>
 	<div class="col-lg-6 col-xxl-4">
 				<div class="card shadow h-100">
 
