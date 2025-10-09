@@ -47,6 +47,12 @@
                         </div>
 
                         <div class="col-md-6 mb-3">
+                            <label>Date of Birth</label>
+                            <input type="date" name="date_of_birth" value="{{ old('date_of_birth', $employee->date_of_birth) }}" class="form-control">
+                            @error('date_of_birth') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
                             <label>Address</label>
                             <textarea name="address" class="form-control">{{ old('address', $employee->user->address) }}</textarea>
                             @error('address') <div class="text-danger">{{ $message }}</div> @enderror
@@ -58,6 +64,42 @@
                             @error('education') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
 
+                        <div class="col-md-6 mb-3">
+                            <label>Designation</label>
+                            <input type="text" name="designation" value="{{ old('designation', $employee->designation) }}" class="form-control">
+                            @error('designation') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Department</label>
+                            <select name="department" class="form-select">
+                                <option value="">Select Department</option>
+                                <option value="IT" {{ old('department', $employee->department) == 'IT' ? 'selected' : '' }}>IT</option>
+                                <option value="HR" {{ old('department', $employee->department) == 'HR' ? 'selected' : '' }}>HR</option>
+                                <option value="Finance" {{ old('department', $employee->department) == 'Finance' ? 'selected' : '' }}>Finance</option>
+                                <option value="Marketing" {{ old('department', $employee->department) == 'Marketing' ? 'selected' : '' }}>Marketing</option>
+                            </select>
+                            @error('department') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Salary</label>
+                            <input type="number" step="0.01" name="salary" value="{{ old('salary', $employee->salary) }}" class="form-control">
+                            @error('salary') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Join Date</label>
+                            <input type="date" name="join_date" value="{{ old('join_date', $employee->join_date) }}" class="form-control">
+                            @error('join_date') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Exit Date</label>
+                            <input type="date" name="exit_date" value="{{ old('exit_date', $employee->exit_date) }}" class="form-control">
+                            @error('exit_date') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>    
+                                 
                         <div class="col-md-6 mb-3">
                             <label>Role</label>
                             <select class="form-select" name="role">

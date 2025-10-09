@@ -21,7 +21,13 @@ class Employee extends Model
     protected $fillable = [
         'user_id',
         'company_id',
-        'hr_id'
+        'hr_id',
+        'date_of_birth',
+        'designation', 
+        'salary',    
+        'department',  
+        'join_date',  
+        'exit_date',
     ];
 
     // Relationships
