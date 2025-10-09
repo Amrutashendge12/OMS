@@ -12,16 +12,33 @@ class AdminDashboardController extends Controller
     /**
      * Display a listing of the resource.
      */
-
     public function index(Request $request)
-    {
-        $adminCount = \App\Models\User::where('role', 'admin')->count();
-        $hrCount = \App\Models\User::where('role', 'hr')->count();
-        $employeeCount = \App\Models\User::where('role', 'employee')->count();
+{
+    $adminCount = \App\Models\User::where('role', 'admin')->count();
+    $hrCount = \App\Models\User::where('role', 'hr')->count();
+    $employeeCount = \App\Models\User::where('role', 'employee')->count();
 
-        return view('admin.dashboard',compact('adminCount','hrCount','employeeCount')
-);
-    }
+    // Get latest 5 admins
+    $adminsGet = \App\Models\User::where('role', 'admin')
+                  ->orderBy('created_at', 'desc')
+                  ->take(5)
+                  ->get();
+
+     // Get latest 5 HRs
+    $hrsGet = \App\Models\User::where('role', 'hr')
+                    ->orderBy('created_at', 'desc')
+                    ->take(5)
+                    ->get();
+
+    // Get latest 5 employees
+    $employeesGet = \App\Models\User::where('role', 'employee')
+                    ->orderBy('created_at', 'desc')
+                    ->take(5)
+                    ->get();  
+    return view('admin.dashboard', compact('adminCount','hrCount','employeeCount','adminsGet','hrsGet',
+        'employeesGet'));
+}
+
 
     /**
      * Show the form for creating a new resource.
@@ -36,7 +53,12 @@ class AdminDashboardController extends Controller
      */
     public function store(Request $request)
     {
-        //
+         if ($request->hasFile('profile')) {
+            $profile = $request->file('profile');
+            $path = time() . '_' . $profile->getClientOriginalName();
+            $profile->move(public_path('uploads/profile'), $path);
+            $validated['profile'] = 'uploads/profile/' . $path;
+        }
     }
 
     /**
@@ -60,7 +82,8 @@ class AdminDashboardController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+         //
+
     }
 
     /**
