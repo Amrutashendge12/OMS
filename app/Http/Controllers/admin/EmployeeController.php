@@ -76,6 +76,12 @@ class EmployeeController extends Controller
             'education' => 'nullable|string|max:255',
             'role' => 'required|in:' . implode(',', $validRoles),
             'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'designation' => 'required|string|max:150',
+            'salary' => 'required|numeric|min:0',
+            'join_date' => 'required|date',
+            'date_of_birth' => 'nullable|date',
+            'department' => 'nullable|string|max:150',
+            'exit_date' => 'nullable|date',
         ]);
 
         // Handle profile image
@@ -108,6 +114,12 @@ class EmployeeController extends Controller
                 'user_id' => $user->id,
                 'company_id' => $authUser->id,
                 'hr_id' => $hrId,
+                 'designation' => $validated['designation'] ?? null,
+                 'salary' => $validated['salary'] ?? null,
+                 'join_date' => $validated['join_date'] ?? now()->format('Y-m-d'),
+                'date_of_birth' => $validated['date_of_birth'] ?? null,
+                 'department' => $validated['department'] ?? null,
+                 'exit_date' => $validated['exit_date'] ?? null,
             ]);
         });
 
@@ -156,6 +168,12 @@ class EmployeeController extends Controller
             'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'role' => 'required|in:employee,teamleader,branch_manager',
             'hr_id' => 'nullable|exists:users,id',
+            'designation' => 'required|string|max:150',  
+            'salary' => 'nullable|numeric|min:0',
+            'join_date' => 'nullable|date',
+            'date_of_birth' => 'nullable|date',
+            'department' => 'nullable|string|max:150',
+            'exit_date' => 'nullable|date',
         ]);
 
         // Handle profile image upload
@@ -189,6 +207,12 @@ class EmployeeController extends Controller
         // Update employee record (especially hr_id)
         $employee->update([
             'hr_id' => $validated['hr_id'] ?? $employee->hr_id,
+            'designation' => $validated['designation'],
+            'salary' => $validated['salary'],
+            'join_date' => $validated['join_date'],
+            'date_of_birth' => $validated['date_of_birth'] ?? $employee->date_of_birth,
+            'department' => $validated['department'] ?? $employee->department,
+            'exit_date' => $validated['exit_date'] ?? $employee->exit_date,
         ]);
 
         return redirect()->route('employees.index')
