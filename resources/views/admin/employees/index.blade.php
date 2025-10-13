@@ -27,7 +27,9 @@
 
                     <!-- Create button -->
                     <div class="col-md-3 text-end">
-                        <a employeeef="{{ route('employees.create') }}" class="btn btn-sm btn-primary mb-0">Create a Employees</a>
+                        @if(auth()->user()->role === 'hr')
+                             <a href="{{ route('employees.create') }}" class="btn btn-sm btn-primary mb-0">Create a Employees</a>
+                        @endif
                     </div>
                 </div>
             </div>

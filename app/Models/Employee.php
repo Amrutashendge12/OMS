@@ -15,13 +15,19 @@ class Employee extends Model
     // Custom primary key
     protected $primaryKey = 'employee_id';
 
+    public $timestamps = false; // or false if no updated_at column
+
+
     protected $fillable = [
         'user_id',
         'company_id',
         'hr_id',
-        'designation',
-        'salary',
-        'join_date',
+        'date_of_birth',
+        'designation', 
+        'salary',    
+        'department',  
+        'join_date',  
+        'exit_date',
     ];
 
     // Relationships
