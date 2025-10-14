@@ -33,12 +33,10 @@ class AdminDashboardController extends Controller
     // Get latest 5 employees
     $employeesGet = \App\Models\User::where('role', 'employee')
                     ->orderBy('created_at', 'desc')
-                    ->take(5)
+                  //  ->take(5)
                     ->get();  
-    return view('admin.dashboard', compact('adminCount','hrCount','employeeCount','adminsGet','hrsGet',
-        'employeesGet'));
+    return view('admin.dashboard', compact('adminCount','hrCount','employeeCount','adminsGet','hrsGet','employeesGet'));
 }
-
 
     /**
      * Show the form for creating a new resource.
@@ -53,12 +51,7 @@ class AdminDashboardController extends Controller
      */
     public function store(Request $request)
     {
-         if ($request->hasFile('profile')) {
-            $profile = $request->file('profile');
-            $path = time() . '_' . $profile->getClientOriginalName();
-            $profile->move(public_path('uploads/profile'), $path);
-            $validated['profile'] = 'uploads/profile/' . $path;
-        }
+        //
     }
 
     /**

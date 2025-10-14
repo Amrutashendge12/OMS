@@ -22,9 +22,12 @@ class Employee extends Model
         'user_id',
         'company_id',
         'hr_id',
-        'designation',
-        'salary',
-        'join_date',
+        'date_of_birth',
+        'designation', 
+        'salary',    
+        'department',  
+        'join_date',  
+        'exit_date',
     ];
 
     // Relationships

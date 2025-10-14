@@ -26,11 +26,11 @@
                     </div>
 
                     <!-- Create button -->
-                     @if(Auth::check() && Auth::user()->role === 'hr')
-                        <div class="col-md-3 text-end">
-                            <a href="{{ route('employees.create') }}" class="btn btn-sm btn-primary mb-0">Create a Employees</a>
-                        </div>
-                    @endif
+                    <div class="col-md-3 text-end">
+                        @if(auth()->user()->role === 'hr')
+                             <a href="{{ route('employees.create') }}" class="btn btn-sm btn-primary mb-0">Create a Employees</a>
+                        @endif
+                    </div>
                 </div>
             </div>
             <!-- Card header END -->
