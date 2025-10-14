@@ -46,7 +46,10 @@
                                 <th scope="col" class="border-0">Mobile No</th>
                                 <th scope="col" class="border-0">Role</th>
                                 <th scope="col" class="border-0">Status</th>
+                                
+                                @if(Auth::check() && Auth::user()->role === 'hr')
                                 <th scope="col" class="border-0 rounded-end">Actions</th>
+                                 @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -71,12 +74,14 @@
                                         @endif
                                     </td>
                                     <td>
+                                       @if(Auth::check() && Auth::user()->role === 'hr')
                                         <a href="{{ route('employees.edit' , $employee->employee_id) }}" class="btn btn-sm btn-warning">Edit</a>
                                         <form action="{{ route('employees.destroy', $employee->employee_id) }}" method="POST" class="d-inline delete-form">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                                         </form>
+                                       @endif
                                     </td>
                                 </tr>
                             @empty
