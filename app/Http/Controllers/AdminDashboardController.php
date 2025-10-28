@@ -6,38 +6,43 @@ use App\Models\Hr;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use App\Models\Attendance;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class AdminDashboardController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
-{
-    $adminCount = \App\Models\User::where('role', 'admin')->count();
-    $hrCount = \App\Models\User::where('role', 'hr')->count();
-    $employeeCount = \App\Models\User::where('role', 'employee')->count();
+     public function index(Request $request)
+    {
+            $user = Auth::user();
 
-    // Get latest 5 admins
-    $adminsGet = \App\Models\User::where('role', 'admin')
-                  ->orderBy('created_at', 'desc')
-                  ->take(5)
-                  ->get();
+        $adminCount = \App\Models\User::where('role', 'admin')->count();
+        $hrCount = \App\Models\User::where('role', 'hr')->count();
+        $employeeCount = \App\Models\User::where('role', 'employee')->count();
 
-     // Get latest 5 HRs
-    $hrsGet = \App\Models\User::where('role', 'hr')
-                    ->orderBy('created_at', 'desc')
-                    ->take(5)
-                    ->get();
+                $hrQuery= Hr::with('user');
+        if ($user->role === 'admin') 
+        {
+            $hrQuery->where('owner_id', $user->id);
+        }
 
-    // Get latest 5 employees
-    $employeesGet = \App\Models\User::where('role', 'employee')
-                    ->orderBy('created_at', 'desc')
-                  //  ->take(5)
-                    ->get();  
-    return view('admin.dashboard', compact('adminCount','hrCount','employeeCount','adminsGet','hrsGet','employeesGet'));
-}
+        $hrsGet= $hrQuery->latest()->get();
 
+       $attendances = DB::table('attendances')
+    ->select(
+        DB::raw('DATE(date) as attendance_date'),
+        DB::raw('SEC_TO_TIME(SUM(TIME_TO_SEC(duration))) as total_duration')
+    )
+    ->where('user_id', Auth::id())
+    ->groupBy(DB::raw('DATE(date)'))
+    ->orderBy('attendance_date', 'ASC')
+    ->get();
+
+        return view('admin.dashboard',compact('adminCount','hrCount','employeeCount','attendances','hrsGet'));
+    }
     /**
      * Show the form for creating a new resource.
      */

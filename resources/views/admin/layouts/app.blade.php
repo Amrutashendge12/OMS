@@ -260,23 +260,76 @@
                             </li>
                         </ul>
                     </li>
-                    @elseif(Auth::check() && Auth::user()->role === 'employee')
-                    <li class="nav-item">
-                        <a class="" 
+
+                  @elseif(Auth::check() && Auth::user()->role === 'employee')
+                  <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('attendances.*') ? '' : 'collapsed' }}" 
                           data-bs-toggle="collapse" 
-                          href="#collapseCompanies" 
+                          href="#collapseAttendance" 
                           role="button" 
-                          aria-expanded="" 
-                          aria-controls="collapseCompanies">
-                            <i class="bi bi-building fa-fw me-2"></i>login
+                          aria-expanded="{{ request()->routeIs('attendances.*') ? 'true' : 'false' }}" 
+                          aria-controls="collapseAttendance">
+                            <i class="bi bi-people-fill fa-fw me-2">Attendaces Details</i>
                         </a>
-                        <ul class="nav collapse flex-column " 
-                            id="collapseCompanies" data-bs-parent="#navbar-sidebar">
+                        <ul class="nav collapse flex-column {{ request()->routeIs('attendances.*') ? 'show' : '' }}" 
+                            id="collapseAttendance" data-bs-parent="#navbar-sidebar">
                             <li class="nav-item">
-                                <a class="nav-link " 
-                                  href="">login details</a>
+                                <a class="nav-link {{ request()->routeIs('attendances.index') ? 'active' : '' }}" 
+                                  href="{{ route('attendances.index') }}">Attendaces List</a>
                             </li>
                            
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('attendances.create') ? 'active' : '' }}" 
+                                  href="{{ route('attendances.create') }}"></a>
+                            </li>
+                        </ul>
+                    </li>
+
+                     @elseif(Auth::check() && Auth::user()->role === 'teamleader')
+                  <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('attendances.*') ? '' : 'collapsed' }}" 
+                          data-bs-toggle="collapse" 
+                          href="#collapseAttendance" 
+                          role="button" 
+                          aria-expanded="{{ request()->routeIs('attendances.*') ? 'true' : 'false' }}" 
+                          aria-controls="collapseAttendance">
+                            <i class="bi bi-people-fill fa-fw me-2"></i>Attendance Details
+                        </a>
+                        <ul class="nav collapse flex-column {{ request()->routeIs('attendances.*') ? 'show' : '' }}" 
+                            id="collapseAttendance" data-bs-parent="#navbar-sidebar">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('attendances.index') ? 'active' : '' }}" 
+                                  href="{{ route('attendances.index') }}">Attendance List</a>
+                            </li>
+                           
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('attendances.create') ? 'active' : '' }}" 
+                                  href="{{ route('attendances.create') }}"></a>
+                            </li>
+                        </ul>
+                    </li>
+
+                      @elseif(Auth::check() && Auth::user()->role === 'branch_manager')
+                  <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('attendances.*') ? '' : 'collapsed' }}" 
+                          data-bs-toggle="collapse" 
+                          href="#collapseAttendance" 
+                          role="button" 
+                          aria-expanded="{{ request()->routeIs('attendances.*') ? 'true' : 'false' }}" 
+                          aria-controls="collapseAttendance">
+                            <i class="bi bi-people-fill fa-fw me-2"></i>Attendance Details
+                        </a>
+                        <ul class="nav collapse flex-column {{ request()->routeIs('attendances.*') ? 'show' : '' }}" 
+                            id="collapseAttendance" data-bs-parent="#navbar-sidebar">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('attendances.index') ? 'active' : '' }}" 
+                                  href="{{ route('attendances.index') }}">Attendance List</a>
+                            </li>
+                           
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('attendances.create') ? 'active' : '' }}" 
+                                  href="{{ route('attendances.create') }}"></a>
+                            </li>
                         </ul>
                     </li>
                     @endif

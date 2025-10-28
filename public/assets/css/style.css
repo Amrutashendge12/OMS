@@ -22593,6 +22593,190 @@ html[dir=rtl] .choices__input {
 }
 /*User CSS*/
 /*# sourceMappingURL=style.css.map */
+feat/CreateAttendances
+/* Align FullCalendar toolbar content horizontally */
+.fc-toolbar-chunk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Keep prev, title, next perfectly aligned */
+.fc .fc-prev-button{
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+    margin-left: 8px; 
+    
+}
+.fc .fc-toolbar-chunk .fc-today-button {
+    margin-right: 50px !important;
+}
+
+.fc .fc-next-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+    margin: 0 50px;
+   
+}
+
+/* Style the title nicely between buttons */
+.fc-toolbar-title {
+    margin-left:10px;
+    font-size: 20px !important;
+    font-weight: 300;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Keep overall toolbar aligned */
+.fc .fc-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Mobile Resposive mode */
+/* ✅ Responsive SweetAlert2 center alignment fix */
+.swal2-popup {
+  width: 90% !important;         /* make it fit nicely on small screens */
+  max-width: 400px !important;   /* prevent it from being too wide */
+  border-radius: 12px !important;
+  padding: 1.5rem !important;
+}
+
+.swal2-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Mobile view optimization */
+@media (max-width: 576px) {
+  .swal2-popup {
+    width: 95% !important;
+    font-size: 14px !important;
+    margin: 0 auto !important;
+  }
+
+  .swal2-title {
+    font-size: 18px !important;
+  }
+
+  .swal2-html-container {
+    font-size: 14px !important;
+  }
+
+  .swal2-actions button {
+    font-size: 14px !important;
+    padding: 0.5rem 1rem !important;
+  }
+}
+
+
+
+/* ✅ FullCalendar responsive mobile toolbar fix */
+.fc-header-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 📱 Mobile mode (for width below 576px) */
+@media (max-width: 576px) {
+  .fc-header-toolbar {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Center each group of buttons */
+  .fc-toolbar-chunk {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+
+  
+  /* Adjust title */
+  .fc-toolbar-title {
+    font-size: 14px !important;
+    font-weight: 600;
+    width: 100%;
+    text-align: center !important;
+  }
+
+  /* Make buttons smaller for compact layout */
+  .fc-button {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 12px !important;
+    border-radius: 6px !important;
+  }
+
+  /* Optional: Space between top and bottom rows */
+  .fc-header-toolbar .fc-toolbar-chunk + .fc-toolbar-chunk {
+    margin-top: 0.3rem !important;
+  }
+}
+
+
+
+
+
+
+
+
+  
+  /* ✅ Responsive fix for date range picker popup (like daterangepicker or flatpickr) */
+@media (max-width: 576px) {
+  /* For SweetAlert-style or Bootstrap popups */
+  .daterangepicker,
+  .flatpickr-calendar,
+  .dropdown-menu {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 95% !important;
+    max-width: 360px !important;
+    z-index: 9999 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  /* Adjust date picker content */
+  .daterangepicker .calendar,
+  .flatpickr-innerContainer {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  /* Text and inputs scaling */
+  .daterangepicker input,
+  .flatpickr-input,
+  .daterangepicker select {
+    font-size: 14px !important;
+  }
+
+  /* Buttons inside the picker */
+  .daterangepicker .btn,
+  .flatpickr-button {
+    font-size: 13px !important;
+    padding: 0.4rem 0.8rem !important;
+  }
+}
+
 
 :root {
     --primary-color: #2e66f5; /* A blue, similar to the image */
