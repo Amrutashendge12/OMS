@@ -165,77 +165,42 @@ function setCurrentTime() {
 
    <!-- Ticket START -->
    <div class="col-xxl-4">
-      <div class="card shadow h-100">
-         <!-- Card header -->
-         <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
+    <div class="card shadow h-100">
+        <!-- Card header -->
+        <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
             <h5 class="card-header-title">Admin List</h5>
             <a href="#" class="btn btn-link p-0 mb-0">View all</a>
-         </div>
+        </div>
 
-         <!-- Card body START -->
-         <div class="card-body p-4">
+        <!-- Card body START -->
+        <div class="card-body p-4">
 
-            <!-- Ticket item START -->
-            <div class="d-flex justify-content-between position-relative">
-               <div class="d-sm-flex">
-                  <!-- Avatar -->
-                  <div class="avatar avatar-md flex-shrink-0">
-                     <img class="avatar-img rounded-circle" src="assets\images\avatar\download (5).png" alt="avatar">
-                  </div>
-                  <!-- Info -->
-                  <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                     <h6 class="mb-0"><a href="#" class="stretched-link">Shyam</a></h6>
-                     <p class="mb-0">Comment from  shyam on ticket #018</p>
-                     <span class="small">1 hour ago</span>
-                  </div>
-               </div>
-            </div>
-            <!-- Ticket item END -->
+            @foreach($adminsGet as $admin)
+                <!-- Admin item START -->
+                <div class="d-flex justify-content-between position-relative">
+                    <div class="d-sm-flex">
+                        <!-- Avatar -->
+                        <div class="avatar avatar-md flex-shrink-0">
+                          <img class="avatar-img rounded-circle" src="{{ asset($admin->profile ?? 'assets/images/default.png') }}" alt="Admin Profile">
 
-						<hr><!-- Divider -->
-
-            <!-- Ticket item START -->
-            <div class="d-flex justify-content-between position-relative">
-               <div class="d-sm-flex">
-                  <!-- Avatar -->
-                  <div class="avatar avatar-md flex-shrink-0">
-                      <div class="avatar avatar-md flex-shrink-0">
-                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (2).png" alt="avatar">
-                      </div>
-                  </div>
-                  <!-- Info -->
-                  <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                     <h6 class="mb-0"><a href="#" class="stretched-link">admin1</a></h6>
-                     <p class="mb-0"><b>StackBros</b> assign you a new ticket for <b>Eduport theme</b></p>
-                     <span class="small">5 hour ago</span>
-                  </div>
-               </div>
-            </div>
-            <!-- Ticket item END -->
-
-            <hr><!-- Divider -->
-
-            <!-- Ticket item START -->
-            <div class="d-flex justify-content-between position-relative">
-               <div class="d-sm-flex">
-                  <!-- Avatar -->
-                  <div class="avatar avatar-md flex-shrink-0">
-                     <img class="avatar-img rounded-circle" src="assets/images/avatar/04.jpg" alt="avatar">
-                  </div>
-                  <!-- Info -->
-                  <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                     <h6 class="mb-0"><a href="#" class="stretched-link">admin12</a></h6>
-                     <p class="mb-0">Thanks for contact us with your issues.</p>
-                     <span class="small">9 hour ago</span>
-                  </div>
-               </div>
-            </div>
-            <!-- Ticket item END -->
-
-         </div>
-         <!-- Card body END -->
-      </div>
-   </div>
+                        </div>
+                        <!-- Info -->
+                        <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
+                            <h6 class="mb-0">
+                                <a href="#" class="stretched-link">{{ $admin->name }}</a>
+                            </h6>
+                            <p class="mb-0">{{ $admin->about ?? 'Admin manages systems and users.' }}</p>
+                            <span class="small">{{ $admin->created_at->diffForHumans() }}</span>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <!-- Admin item END -->
+            @endforeach
+        </div>
+        <!-- Card body END -->
+    </div>
+</div>
    <!-- Ticket END -->
 </div>
 <!-- Chart and Ticket END -->
@@ -381,166 +346,70 @@ function setCurrentTime() {
    <!-- Top instructors END -->
 
    <!-- Notice Board START -->
-   <div class="col-lg-6 col-xxl-4">
-      <div class="card shadow h-100">
-         <!-- Card header -->
-         <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
-            <h5 class="card-header-title">Hr List</h5>
+<!-- =========================
+       HR LIST CARD
+========================= -->
+<div class="col-xxl-4">
+    <div class="card shadow h-100">
+        <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
+            <h5 class="card-header-title">HR List</h5>
             <a href="#" class="btn btn-link p-0 mb-0">View all</a>
-         </div>
+        </div>
 
-         <!-- Card body START -->
-         <div class="card-body p-4">
-            <div class="custom-scrollbar h-300px">
+        <div class="card-body p-4">
+            @foreach($hrsGet as $hr)
+                <div class="d-flex justify-content-between position-relative">
+                    <div class="d-sm-flex">
+                        <div class="avatar avatar-md flex-shrink-0">
+                           <img class="avatar-img rounded-circle"  src="{{ asset($hr->profile ?? 'assets/images/default.png') }}" alt="hr Profile">
 
-               <!-- Notice Board item START -->
-               <div class="d-flex justify-content-between position-relative">
-                  <div class="d-sm-flex">
-                     <div class="avatar avatar-md flex-shrink-0">
-                        <img class="avatar-img rounded-circle" src="assets/images/avatar/04.jpg" alt="avatar">
-                     </div>
-                     <!-- Info -->
-                     <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">hr1</a></h6>
-                        <p class="mb-0">Eternal high-tech</p>
+                        </div>
+                        <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
+                            <h6 class="mb-0">
+                                <a href="#" class="stretched-link">{{ $hr->name }}</a>
+                            </h6>
+                            <p class="mb-0">{{ $hr->about ?? 'HR handles hiring and employee management.' }}</p>
+                            <span class="small">{{ $hr->created_at->diffForHumans() }}</span>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            @endforeach
+        </div>
+    </div>
+</div>
 
-                     </div>
-                  </div>
-               </div>
-               <!-- Notice Board item END -->
-
-               <hr><!-- Divider -->
-
-               <!-- Notice Board item START -->
-               <div class="d-flex justify-content-between position-relative">
-                  <div class="d-sm-flex">
-                     <div class="avatar avatar-md flex-shrink-0">
-                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (2).png" alt="avatar">
-                      </div>
-                     <!-- Info -->
-                     <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">hr2</a></h6>
-                        <p class="mb-0">Infinite Softwares</p>
-
-					</div>
-                  </div>
-               </div>
-               <!-- Notice Board item END -->
-
-               <hr>
-               <!-- Divider -->
-               <!-- Notice Board item START  -->
-               <div class="d-flex justify-content-between position-relative">
-                  <div class="d-sm-flex">
-                     <div class="avatar avatar-md flex-shrink-0">
-                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (3).png" alt="avatar">
-                      </div>
-                     <!-- Info -->
-                     <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">hr3</a></h6>
-                        <p class="mb-0">QuantumSoft Technologies</p>
-
-                     </div>
-                  </div>
-               </div>
-               <!-- Notice Board item END -->
-
-               <hr>
-               <!-- Divider -->
-               
-
-               <!-- Card body END -->
-
-               
-               <!-- Card footer START -->
-            </div>
-         </div>
-         <!-- Notice Board END -->
-         <!-- Traffic sources START -->
-         <!-- Traffic sources END -->
-      </div>
-      <!-- Top listed Cards END -->
-   </div>
-
- <div class="col-lg-6 col-xxl-4">
-      <div class="card shadow h-100">
-         <!-- Card header -->
-         <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
+<!-- =========================
+    EMPLOYEE LIST CARD
+========================= -->
+<div class="col-xxl-4">
+    <div class="card shadow h-100">
+        <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
             <h5 class="card-header-title">Employee List</h5>
             <a href="#" class="btn btn-link p-0 mb-0">View all</a>
-         </div>
+        </div>
 
-         <!-- Card body START -->
-         <div class="card-body p-4">
-            <div class="custom-scrollbar h-300px">
+        <div class="card-body p-4">
+            @foreach($employeesGet as $employee)
+                <div class="d-flex justify-content-between position-relative">
+                    <div class="d-sm-flex">
+                        <div class="avatar avatar-md flex-shrink-0">
+                            <img class="avatar-img rounded-circle" src="{{ asset($employee->profile ?? 'assets/images/default.png') }}" alt="employees Profile">
 
-                <!-- Notice Board item START  -->
-               <div class="d-flex justify-content-between position-relative">
-                  <div class="d-sm-flex">
-                     <div class="avatar avatar-md flex-shrink-0">
-                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (3).png" alt="avatar">
-                      </div>
-                     <!-- Info -->
-                     <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">emp1</a></h6>
-                        <p class="mb-0">Eternal High-tech</p>
-
-                     </div>
-                  </div>
-               </div>
-               <!-- Notice Board item END -->
-
-               <hr>
-               <!-- Divider -->
-                <!-- Notice Board item START  -->
-               <div class="d-flex justify-content-between position-relative">
-                  <div class="d-sm-flex">
-                     <div class="avatar avatar-md flex-shrink-0">
-                        <img class="avatar-img rounded-circle" src="assets\images\avatar\download (2).png" alt="avatar">
-                      </div>
-                     <!-- Info -->
-                     <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">emp2</a></h6>
-                        <p class="mb-0">Qspider Technologies</p>
-
-                     </div>
-                  </div>
-               </div>
-               <!-- Notice Board item END -->
-
-               <hr>
-               <!-- Divider -->
-                 <!-- Notice Board item START  -->
-               <div class="d-flex justify-content-between position-relative">
-                  <div class="d-sm-flex">
-                     <div class="avatar avatar-md flex-shrink-0">
-                        <img class="avatar-img rounded-circle" src="assets\images\avatar\images (3).jpeg"alt="avatar">
-                      </div>
-                     <!-- Info -->
-                     <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
-                        <h6 class="mb-0"><a href="#" class="stretched-link">emp3</a></h6>
-                        <p class="mb-0">Wipro</p>
-
-                     </div>
-                  </div>
-               </div>
-               <!-- Notice Board item END -->
-
-               <hr>
-               <!-- Divider -->
-
-               <!-- Card body END -->
-
-               
-               <!-- Card footer START -->
-            </div>
-         </div>
-         <!-- Notice Board END -->
-         <!-- Traffic sources START -->
-         <!-- Traffic sources END -->
-      </div>
-      <!-- Top listed Cards END -->
-   </div>
+                        </div>
+                        <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
+                            <h6 class="mb-0">
+                                <a href="#" class="stretched-link">{{ $employee->name }}</a>
+                            </h6>
+                            <p class="mb-0">{{ $employee->about ?? 'Employee executes tasks to support the organization.' }}</p>
+                            <span class="small">{{ $employee->created_at->diffForHumans() }}</span>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            @endforeach
+        </div>
+    </div>
 </div>
 
 <!-- Dashboard Analytics Section -->

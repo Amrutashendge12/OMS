@@ -15,8 +15,7 @@ class AdminDashboardController extends Controller
     /**
      * Display a listing of the resource.
      */
-
-    public function index(Request $request)
+     public function index(Request $request)
     {
             $user = Auth::user();
 
@@ -81,7 +80,8 @@ class AdminDashboardController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+         //
+
     }
 
     /**
