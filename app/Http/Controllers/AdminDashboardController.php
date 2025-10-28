@@ -6,6 +6,9 @@ use App\Models\Hr;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use App\Models\Attendance;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class AdminDashboardController extends Controller
 {
@@ -15,14 +18,32 @@ class AdminDashboardController extends Controller
 
     public function index(Request $request)
     {
+            $user = Auth::user();
+
         $adminCount = \App\Models\User::where('role', 'admin')->count();
         $hrCount = \App\Models\User::where('role', 'hr')->count();
         $employeeCount = \App\Models\User::where('role', 'employee')->count();
 
-        return view('admin.dashboard',compact('adminCount','hrCount','employeeCount')
-);
-    }
+                $hrQuery= Hr::with('user');
+        if ($user->role === 'admin') 
+        {
+            $hrQuery->where('owner_id', $user->id);
+        }
 
+        $hrsGet= $hrQuery->latest()->get();
+
+       $attendances = DB::table('attendances')
+    ->select(
+        DB::raw('DATE(date) as attendance_date'),
+        DB::raw('SEC_TO_TIME(SUM(TIME_TO_SEC(duration))) as total_duration')
+    )
+    ->where('user_id', Auth::id())
+    ->groupBy(DB::raw('DATE(date)'))
+    ->orderBy('attendance_date', 'ASC')
+    ->get();
+
+        return view('admin.dashboard',compact('adminCount','hrCount','employeeCount','attendances','hrsGet'));
+    }
     /**
      * Show the form for creating a new resource.
      */

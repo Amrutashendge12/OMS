@@ -8,6 +8,7 @@ use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\admin\HrController;
 use App\Http\Controllers\admin\EmployeeController;
 use App\Http\Controllers\admin\ProfileController;
+use App\Http\Controllers\admin\AttendanceController;
 
 use App\Http\Controllers\Auth\RegisterController;
 Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
@@ -30,5 +31,6 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('users', UserController::class);
         Route::resource('hrs', HrController::class);
         Route::resource('employees', EmployeeController::class);
+        Route::resource('attendances', AttendanceController::class);
     });
 

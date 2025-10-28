@@ -4,13 +4,62 @@
 <div class="page-content">
 <div class="page-content-wrapper border">
 
-<!-- Title -->
-<div class="row">
-   <div class="col-12 mb-3">
-      <h1 class="h3 mb-2 mb-sm-0">Dashboad Of OMS</h1>
-   </div>
-</div>
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="h3 mb-0">Dashboard Of OMS</h1>
+              <form id="attendance-form" action="{{ route('attendances.store') }}" method="POST">
+                @csrf
+                @php
+                    
+                    $today =  \Carbon\Carbon::now()->toDateString();
+                    $attendance = \App\Models\Attendance::where('user_id', Auth::id())
+                                    ->where('date', $today)
+                                    ->latest()
+                                    ->first();
+                @endphp
 
+                <input type="hidden" name="current_time" id="current_time">
+            @if (now()->toDateString() === $today)
+                @if (!$attendance || ($attendance && $attendance->check_out) )
+                    <button type="submit" class="btn btn-success" onclick="setCurrentTime('current_time')">Check In</button>
+                @elseif ( $attendance && !$attendance->check_out)
+                    <button type="button" class="btn btn-danger" id="checkOutBtn">Check Out</button>
+               @endif
+            @endif
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+function setCurrentTime() {
+    const now = new Date();
+    const time = now.toTimeString().split(' ')[0]; // HH:MM:SS
+    document.getElementById('current_time').value = time;
+}
+
+   document.addEventListener('DOMContentLoaded', function () {
+    const checkOutBtn = document.getElementById('checkOutBtn');
+    if (checkOutBtn) {
+        checkOutBtn.addEventListener('click', function () {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You want to check out?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, check out!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    setCurrentTime();
+                    document.getElementById('attendance-form').submit();
+                }
+            });
+        });
+    }
+});
+</script>
 <!-- Counter boxes START -->
 <div class="row g-4 mb-4">
 <!-- Counter item -->
@@ -525,4 +574,166 @@
 			</div>
 			
 </div>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/main.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+<!-- Calendar Card -->
+<div class="row g-4 mb-4 mt-4">
+  <div class="col-12">
+    <div class="card shadow h-100">
+
+      <!-- Card header -->
+      <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
+        <h5 class="card-header-title mb-0">Attendance Calendar</h5>
+      </div>
+
+      <!-- Card body -->
+      <div class="card-body p-4">
+        <div id="attendanceCalendar"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Include FullCalendar -->
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/multimonth@6.1.8/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+   
+document.addEventListener('DOMContentLoaded', function () {
+
+    const attendanceData = @json($attendances ?? []);
+
+    // Prepare event list with daily total duration
+    const events = attendanceData.map(item => ({
+        title: item.total_duration 
+            ? `Worked: ${item.total_duration}` 
+            : 'No Work',
+        start: item.date ?? item.attendance_date,
+        allDay: true,
+        color: item.total_duration 
+            ? (parseFloat(item.total_hours || 0) >= 8 ? '#198754' : '#ffc107')
+            : '#F44336',
+        textColor: '#fff'
+    }));
+
+    const calendarEl = document.getElementById('attendanceCalendar');
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        height: 550,
+        headerToolbar: {
+            left: 'today',
+            center:'prev,title,next',
+            right: 'dayGridMonth,timeGridWeek,multiMonthYear'
+        },
+        views: {
+            dayGridMonth: { buttonText: 'Month' },
+            timeGridWeek: { buttonText: 'Week' },
+            multiMonthYear: {
+                type: 'multiMonth',
+                duration: { years: 1 },
+                buttonText: 'Year'
+            }
+        },
+        selectable: true,
+        events: events,
+    });
+
+    calendar.render();
+
+   // Add filter button + inline picker
+    const toolbarRight = calendarEl.querySelector('.fc-toolbar-chunk:last-child');
+    if (toolbarRight) {
+        const filterContainer = document.createElement('span');
+        filterContainer.style.position = 'relative';
+        filterContainer.innerHTML = `
+            <button id="Date Range-Wise" class="btn btn-sm btn-primary mx-2">
+                Date Range-Wise
+            </button>
+            <div id="rangePickerContainer" style="
+                display: none; 
+                position: absolute; 
+                top: 40px; 
+                right: 0; 
+                z-index: 9999; 
+                background: #fff; 
+                border: 1px solid #ccc; 
+                border-radius: 8px; 
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                padding: 8px;">
+                <input id="rangePicker" class="form-control form-control-sm" 
+                    placeholder="Select range" readonly style="width: 220px;">
+            </div>
+        `;
+        toolbarRight.appendChild(filterContainer);
+    }
+
+    // Flatpickr setup
+    let rangePicker = flatpickr("#rangePicker", {
+        mode: "range",
+        dateFormat: "Y-m-d",
+        inline: true,
+        onClose: function(selectedDates) {
+            if (selectedDates.length === 2) {
+                const start = selectedDates[0].toISOString().split('T')[0];
+                const end = selectedDates[1].toISOString().split('T')[0];
+
+                // Update button text
+                const filterBtn = document.getElementById('Date Range-Wise');
+                filterBtn.textContent = `${start} → ${end}`;
+
+                // Filter events in range
+                const filtered = events.filter(ev => ev.start >= start && ev.start <= end);
+                calendar.removeAllEvents();
+                calendar.addEventSource(filtered);
+
+                // Highlight selected range
+                const rangeEvents = [];
+                const startDate = new Date(start);
+                const endDate = new Date(end);
+                const currentDate = new Date(startDate);
+
+                while (currentDate <= endDate) {
+                    const dateStr = currentDate.toISOString().split('T')[0];
+                    let color = '#4a71aaff'; // middle = blue
+                    if (dateStr === start) color = '#00ff40ff'; // green start
+                    if (dateStr === end) color = '#ff0101ff';   // red end
+
+                    rangeEvents.push({
+                        start: dateStr,
+                        display: 'background',
+                        color: color
+                    });
+
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+
+                calendar.addEventSource(rangeEvents);
+                calendar.gotoDate(start);
+
+                // Hide picker after selection
+                document.getElementById('rangePickerContainer').style.display = 'none';
+            }
+        }
+    });
+
+    // Toggle picker visibility
+    document.addEventListener('click', function(e) {
+        const container = document.getElementById('rangePickerContainer');
+        if (e.target && e.target.id === 'Date Range-Wise') {
+            container.style.display = container.style.display === 'none' ? 'block' : 'none';
+        } else if (!container.contains(e.target) && e.target.id !== 'Date Range-Wise') {
+            container.style.display = 'none';
+        }
+    });
+
+});
+</script>
+
 @endsection
