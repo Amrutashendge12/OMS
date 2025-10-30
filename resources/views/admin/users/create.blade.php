@@ -55,15 +55,8 @@
                             <input type="text" name="education" value="{{ old('education') }}" class="form-control">
                             @error('education') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label>Role</label>
-                            <select class="form-select" name="role">
-                                <option value="">Select Role</option>
-                                <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin</option>
-                            </select>
-                            @error('role') <div class="text-danger">{{ $message }}</div> @enderror
-                        </div>
+                        
+                       <input type="hidden" name="role" value="admin">
 
                         <div class="col-md-6 mb-3">
                             <label>Profile Image</label>
