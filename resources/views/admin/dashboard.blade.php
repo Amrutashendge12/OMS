@@ -506,7 +506,7 @@
          
       document.addEventListener('DOMContentLoaded', function () {
 
-         const attendanceData = @json($attendances ?? []);
+         const attendanceData = @json($attendances ?? []); 
 
          // Prepare event list with daily total duration
          const events = attendanceData.map(item => ({
