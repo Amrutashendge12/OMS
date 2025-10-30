@@ -78,10 +78,10 @@ class EmployeeController extends Controller
             'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'designation' => 'required|string|max:150',
             'salary' => 'required|numeric|min:0',
-            'join_date' => 'required|date',
             'date_of_birth' => 'nullable|date',
             'department' => 'nullable|string|max:150',
             'exit_date' => 'nullable|date',
+            'join_date' => 'required|date|after_or_equal:today', // ← only today or future
         ]);
 
         // Handle profile image
@@ -168,6 +168,7 @@ class EmployeeController extends Controller
             'profile' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'role' => 'required|in:employee,teamleader,branch_manager',
             'hr_id' => 'nullable|exists:users,id',
+
             'designation' => 'required|string|max:150',  
             'salary' => 'nullable|numeric|min:0',
             'join_date' => 'nullable|date',
@@ -213,6 +214,7 @@ class EmployeeController extends Controller
             'date_of_birth' => $validated['date_of_birth'] ?? $employee->date_of_birth,
             'department' => $validated['department'] ?? $employee->department,
             'exit_date' => $validated['exit_date'] ?? $employee->exit_date,
+
         ]);
 
         return redirect()->route('employees.index')

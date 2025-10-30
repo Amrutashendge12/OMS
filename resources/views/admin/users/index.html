@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Datatables -->
+     <link rel="stylesheet" href="lib/datatables/dataTables.css">
+
+     <style>
+        body{
+            padding: 50px 200px;
+        }
+     </style>
+</head>
+<body>
+
+    <table id="usersTable" class="display">
+    <thead>
+        <tr>
+            <th>Profile</th>
+            <th>Email</th>
+            <th>Mobile No</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>mansi</td>
+            <td>mansi@eternalhightech.com</td>
+            <td>-</td>
+            <td>Super_admin</td>
+            <td>Active</td>
+            <td>
+                <button>Edit</button>
+                <button>Delete</button>
+            </td>
+        </tr>
+        <tr>
+            <td>admin</td>
+            <td>admin@gmail.com</td>
+            <td>9325849185</td>
+            <td>Admin</td>
+            <td>Active</td>
+            <td>
+                <button>Edit</button>
+                <button>Delete</button>
+            </td>
+        </tr>
+        <tr>
+            <td>hradmin</td>
+            <td>hradmin@gmail.com</td>
+            <td>9325849185</td>
+            <td>Hr</td>
+            <td>Active</td>
+            <td>
+                <button>Edit</button>
+                <button>Delete</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>hradmin</td>
+            <td>hradmin@gmail.com</td>
+            <td>9325849185</td>
+            <td>Hr</td>
+            <td>Active</td>
+            <td>
+                <button>Edit</button>
+                <button>Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+   
+    <!-- <table id="myTable" class="display">
+    <thead>
+        <tr>
+            <th>column 1</th>
+            <th>column 2</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Row 1 Data 1</td>
+            <td>Row 1 Data 2</td>
+        </tr>
+        <tr>
+            <td>Row 2 Data 1</td>
+            <td>Row 2 Data 2</td>
+        </tr>
+    </tbody>
+</table> -->
+
+<!-- jQuery -->
+<script src="lib/jquery/jquery-3.7.1.js"></script>
+
+<!-- Datatables -->
+ <script src="lib/datatables/dataTables.js"></script>
+
+ <script>
+    $(document).ready( function () {
+    $('#usersTable').DataTable();
+} );
+ </script>
+</body>
+</html>
