@@ -57,31 +57,10 @@
                      }
                   });
             });
-<<<<<<< HEAD
          }
       });
       </script>
-      
-      <!-- Counter boxes START -->
-      <div class="row g-4 mb-4">
-         <!-- Counter item -->
-         <div class="col-md-6 col-xxl-3">
-            <div class="card card-body bg-warning bg-opacity-15 p-4 h-100">
-               <div class="d-flex justify-content-between align-items-center">
-               <!-- Digit -->
-                  <div>
-                     <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="{{$adminCount}}" data-purecounter-end="{{$adminCount}}" data-purecounter-delay="200">{{$adminCount}}</h2>
-                     <span class="mb-0 h6 fw-light">Company Admin</span>
-                  </div>
-                  <!-- Icon -->
-                  <div class="icon-lg rounded-circle bg-green text-white mb-0"><i class="fas fa-building fa-fw"></i></div>
-               </div>
-            </div>
-=======
-        });
-    }
-});
-</script>
+
 <!-- Counter boxes START -->
 <div class="row g-4 mb-4">
 <!-- Counter item -->
@@ -184,148 +163,9 @@
       </div>
    </div>
    <!-- Chart END -->
-
-   <!-- Ticket START -->
-   <div class="col-xxl-4">
-    <div class="card shadow h-100">
-        <!-- Card header -->
-        <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
-            <h5 class="card-header-title">Admin List</h5>
-            <a href="#" class="btn btn-link p-0 mb-0">View all</a>
-        </div>
-
-        <!-- Card body START -->
-        <div class="card-body p-4">
-
-            @foreach($adminsGet as $admin)
-                <!-- Admin item START -->
-                <div class="d-flex justify-content-between position-relative">
-                    <div class="d-sm-flex">
-                        <!-- Avatar -->
-                        <div class="avatar avatar-md flex-shrink-0">
-                          <img class="avatar-img rounded-circle" src="{{ asset($admin->profile ?? 'assets/images/default.png') }}" alt="Admin Profile">
-
-                        </div>
-                        <!-- Info -->
-                        <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                            <h6 class="mb-0">
-                                <a href="#" class="stretched-link">{{ $admin->name }}</a>
-                            </h6>
-                            <p class="mb-0">{{ $admin->about ?? 'Admin manages systems and users.' }}</p>
-                            <span class="small">{{ $admin->created_at->diffForHumans() }}</span>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <!-- Admin item END -->
-            @endforeach
-        </div>
-        <!-- Card body END -->
-    </div>
 </div>
    <!-- Ticket END -->
 </div>
-<!-- Chart and Ticket END -->
-
-<!-- Top listed Cards START -->
-<div class="row g-4">
-
-   <!-- Top instructors START -->
-   <div class="col-lg-6 col-xxl-4">
-      <div class="card shadow h-100">
-
-         <!-- Card header -->
-         <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
-            <h5 class="card-header-title">Company</h5>
-            <a href="#" class="btn btn-link p-0 mb-0">View all</a>
->>>>>>> b67c461f5329bd5e9cdde32689be7547f0f36d86
-         </div>
-
-         <!-- Counter item -->
-         <div class="col-md-6 col-xxl-3">
-            <div class="card card-body bg-purple bg-opacity-10 p-4 h-100">
-               <div class="d-flex justify-content-between align-items-center">
-                  <!-- Digit -->
-                  <div>
-                     <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="0" data-purecounter-end="1600"	data-purecounter-delay="200">0</h2>
-                     <span class="mb-0 h6 fw-light">Total number of company</span>
-                  </div>
-                  <!-- Icon -->
-                  <div class="icon-lg rounded-circle bg-pink text-white mb-0"><i class="fas fa-building fa-fw"></i></div>
-               </div>
-            </div>
-         </div>
-<<<<<<< HEAD
-         <!-- Counter boxes START -->
-         <div class="row g-4 mb-4">
-            <!-- Counter item -->
-            <div class="col-md-6 col-xxl-3">
-               <div class="card card-body bg-warning bg-opacity-15 p-4 h-100">
-                  <div class="d-flex justify-content-between align-items-center">
-                     <div>
-                        <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="{{$hrCount}}" data-purecounter-end="{{$hrCount}}" data-purecounter-delay="200">{{$hrCount}}</h2>
-                        <span class="mb-0 h6 fw-light">Total number of hr</span>
-                     </div>
-                     <!-- Icon -->
-                     <div class="icon-lg rounded-circle bg-orange text-white mb-0"><i class="fas fa-user-tie fa-fw"></i></div>
-                  </div>
-               </div>
-            </div>
-
-            <!-- Counter item -->
-            <div class="col-md-6 col-xxl-3">
-               <div class="card card-body bg-purple bg-opacity-10 p-4 h-100">
-                  <div class="d-flex justify-content-between align-items-center">
-                     <!-- Digit -->
-                     <div>
-                        <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="{{$employeeCount}}" data-purecounter-end="{{$employeeCount}}"	data-purecounter-delay="200">{{$employeeCount}}</h2>
-                        <span class="mb-0 h6 fw-light">Total number of employee</span>
-                     </div>
-                     <!-- Icon -->
-                     <div class="icon-lg rounded-circle bg-pink text-white mb-0"><i class="fas fa-users fa-fw"></i></div>
-                  </div>
-               </div>
-            </div>
-
-            <!-- Counter item -->
-            <div class="col-md-6 col-xxl-3">
-               <div class="card card-body bg-purple bg-opacity-10 p-4 h-100">
-                  <div class="d-flex justify-content-between align-items-center">
-                     <!-- Digit -->
-                     <div>
-                     <div class="d-flex">
-                                    <h2 class="purecounter mb-0 fw-bold" data-purecounter-start="0" data-purecounter-end="845"	data-purecounter-delay="200">0</h2>
-                                    <span class="mb-0 h2 ms-1">hrs</span>
-                                 </div>
-                                 <span class="mb-0 h6 fw-light">Total Watch Time</span>
-                     </div>
-                     <!-- Icon -->
-                              <div class="icon-lg rounded-circle bg-success text-white mb-0"><i class="bi bi-stopwatch-fill fa-fw"></i></div>
-                           </div>
-                  </div>
-               </div>
-            </div>
-            <!-- Counter boxes END -->
-         </div>
-      
-      <!-- Chart and Ticket START -->
-      <div class="row g-4 mb-4">
-
-         <!-- Chart START -->
-         <div class="col-xxl-8">
-            <div class="card shadow h-100">
-               <!-- Card header -->
-               <div class="card-header p-4 border-bottom">
-                  <h5 class="card-header-title">Earnings</h5>
-               </div>
-               <!-- Card body -->
-               <div class="card-body">
-                  <!-- Apex chart -->
-                  <div id="ChartPayout"></div>
-               </div>
-            </div>
-         </div>
-      </div>
 
       <!-- admin list -->
       <!-- Top listed Cards START -->
@@ -506,7 +346,7 @@
          
       document.addEventListener('DOMContentLoaded', function () {
 
-         const attendanceData = @json($attendances ?? []); 
+      const attendanceData = JSON.parse('{!! json_encode($attendances ?? []) !!}');
 
          // Prepare event list with daily total duration
          const events = attendanceData.map(item => ({
@@ -612,79 +452,6 @@
 
                         currentDate.setDate(currentDate.getDate() + 1);
                      }
-=======
-         <!-- Card body END -->
-      </div>
-   </div>
-   <!-- Top instructors END -->
-
-   <!-- Notice Board START -->
-<!-- =========================
-       HR LIST CARD
-========================= -->
-<div class="col-xxl-4">
-    <div class="card shadow h-100">
-        <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
-            <h5 class="card-header-title">HR List</h5>
-            <a href="#" class="btn btn-link p-0 mb-0">View all</a>
-        </div>
-
-        <div class="card-body p-4">
-            @foreach($hrsGet as $hr)
-                <div class="d-flex justify-content-between position-relative">
-                    <div class="d-sm-flex">
-                        <div class="avatar avatar-md flex-shrink-0">
-                           <img class="avatar-img rounded-circle"  src="{{ asset($hr->profile ?? 'assets/images/default.png') }}" alt="hr Profile">
-
-                        </div>
-                        <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                            <h6 class="mb-0">
-                                <a href="#" class="stretched-link">{{ $hr->name }}</a>
-                            </h6>
-                            <p class="mb-0">{{ $hr->about ?? 'HR handles hiring and employee management.' }}</p>
-                            <span class="small">{{ $hr->created_at->diffForHumans() }}</span>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-            @endforeach
-        </div>
-    </div>
-</div>
-
-<!-- =========================
-    EMPLOYEE LIST CARD
-========================= -->
-<div class="col-xxl-4">
-    <div class="card shadow h-100">
-        <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">
-            <h5 class="card-header-title">Employee List</h5>
-            <a href="#" class="btn btn-link p-0 mb-0">View all</a>
-        </div>
-
-        <div class="card-body p-4">
-            @foreach($employeesGet as $employee)
-                <div class="d-flex justify-content-between position-relative">
-                    <div class="d-sm-flex">
-                        <div class="avatar avatar-md flex-shrink-0">
-                            <img class="avatar-img rounded-circle" src="{{ asset($employee->profile ?? 'assets/images/default.png') }}" alt="employees Profile">
-
-                        </div>
-                        <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
-                            <h6 class="mb-0">
-                                <a href="#" class="stretched-link">{{ $employee->name }}</a>
-                            </h6>
-                            <p class="mb-0">{{ $employee->about ?? 'Employee executes tasks to support the organization.' }}</p>
-                            <span class="small">{{ $employee->created_at->diffForHumans() }}</span>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-            @endforeach
-        </div>
-    </div>
-</div>
->>>>>>> b67c461f5329bd5e9cdde32689be7547f0f36d86
 
                      calendar.addEventSource(rangeEvents);
                      calendar.gotoDate(start);
