@@ -186,6 +186,19 @@
                                 <a class="nav-link {{ request()->routeIs('hrs.create') ? 'active' : '' }}" 
                                   href="{{ route('hrs.create') }}">Add New HRS</a>
                             </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('employees.*') ? '' : 'collapsed' }}" 
+                          data-bs-toggle="collapse" 
+                          href="#collapseEmp" 
+                          role="button" 
+                          aria-expanded="{{ request()->routeIs('employees.*') ? 'true' : 'false' }}" 
+                          aria-controls="collapseEmp">
+                            <i class="bi bi-people-fill fa-fw me-2"></i>EMPLOYEES
+                        </a>
+                        <ul class="nav collapse flex-column {{ request()->routeIs('employees.*') ? 'show' : '' }}" 
+                            id="collapseEmp" data-bs-parent="#navbar-sidebar">
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('employees.index') ? 'active' : '' }}" 
                                   href="{{ route('employees.index') }}">All Active Employee</a>

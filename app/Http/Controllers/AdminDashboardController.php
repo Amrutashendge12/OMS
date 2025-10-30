@@ -18,21 +18,50 @@ class AdminDashboardController extends Controller
 
     public function index(Request $request)
     {
-            $user = Auth::user();
+        $user = Auth::user();
+        $role = $user->role;
 
         $adminCount = \App\Models\User::where('role', 'admin')->count();
         $hrCount = \App\Models\User::where('role', 'hr')->count();
         $employeeCount = \App\Models\User::where('role', 'employee')->count();
 
-                $hrQuery= Hr::with('user');
+           // Latest 5 admins
+        $adminsGet = \App\Models\User::where('role', 'admin')
+                  ->orderBy('created_at', 'desc')
+                  ->take(5)
+                  ->get();
+        
+        $hrQuery= Hr::with('user');
         if ($user->role === 'admin') 
         {
             $hrQuery->where('owner_id', $user->id);
         }
 
         $hrsGet= $hrQuery->latest()->get();
+        $hcount= $hrQuery->count();
+        $employeeQuery = Employee::with(['user', 'hr']);
 
-       $attendances = DB::table('attendances')
+        if ($user->role === 'admin') 
+        {
+                $hrIds = Hr::withTrashed()->where('owner_id', $user->id)->pluck('user_id');
+                if ($hrIds->isNotEmpty()) 
+                {
+                    $employeeQuery->whereIn('hr_id', $hrIds);
+                } 
+                else 
+                {
+                    $employeeQuery->whereRaw('1 = 0'); // no employees if no HRs
+                }
+        }   
+        elseif ($user->role === 'hr') 
+        {
+            $employeeQuery->where('hr_id', $user->id);
+        }
+
+    $employeesGet  = $employeeQuery->latest()->get();
+    $ecount=$employeeQuery->count();
+   
+    $attendances = DB::table('attendances')
     ->select(
         DB::raw('DATE(date) as attendance_date'),
         DB::raw('SEC_TO_TIME(SUM(TIME_TO_SEC(duration))) as total_duration')
@@ -42,7 +71,7 @@ class AdminDashboardController extends Controller
     ->orderBy('attendance_date', 'ASC')
     ->get();
 
-        return view('admin.dashboard',compact('adminCount','hrCount','employeeCount','attendances','hrsGet'));
+        return view('admin.dashboard',compact('role','adminCount','hrCount','employeeCount','adminsGet','employeesGet','hrsGet','hcount','ecount','attendances'));
     }
     /**
      * Show the form for creating a new resource.

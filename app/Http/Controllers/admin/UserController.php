@@ -135,7 +135,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         $user->status = 0;
-        $user->save();
+        $user->delete();
 
         return redirect()->route('users.index')->with('success', 'User deactivated successfully.');
     }

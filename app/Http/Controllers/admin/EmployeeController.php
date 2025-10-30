@@ -24,7 +24,7 @@ class EmployeeController extends Controller
         $query = Employee::with(['user', 'hr']);
 
         if ($user->role === 'admin') {
-            $hrIds = Hr::where('owner_id', $user->id)->pluck('user_id'); // FIXED
+            $hrIds = Hr::withTrashed()->where('owner_id', $user->id)->pluck('user_id'); // FIXED
 
             if ($hrIds->isNotEmpty()) {
                 $query->whereIn('hr_id', $hrIds);
