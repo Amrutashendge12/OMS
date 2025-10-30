@@ -4,17 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Employee extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
 
      protected $table = 'employees'; // your table name
 
     // Custom primary key
     protected $primaryKey = 'employee_id';
-
+    protected $dates = ['deleted_at'];
     public $timestamps = false; // or false if no updated_at column
 
 
