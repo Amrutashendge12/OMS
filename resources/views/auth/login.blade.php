@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Eduport - LMS, Education and Course Theme</title>
+	<title>Eternal Office - LMS, Education and Course Theme</title>
 
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -63,7 +63,7 @@
 					<div class="row my-5">
 						<div class="col-sm-10 col-xl-8 m-auto">
 							<span class="mb-0 fs-1">👋</span>
-							<h1 class="fs-2">Login into Eduport!</h1>
+							<h1 class="fs-2">Login into Eternal Office!</h1>
 							<p class="lead mb-4">Nice to see you! Please log in with your account.</p>
 
 							<!-- Login Form -->

@@ -36,7 +36,7 @@ class AdminDashboardController extends Controller
             $hrQuery->where('owner_id', $user->id);
         }
 
-        $hrsGet= $hrQuery->latest()->get();
+        $hrsGet= $hrQuery->latest()->take(5)->get();
         $hcount= $hrQuery->count();
         $employeeQuery = Employee::with(['user', 'hr']);
 
@@ -57,7 +57,7 @@ class AdminDashboardController extends Controller
             $employeeQuery->where('hr_id', $user->id);
         }
 
-    $employeesGet  = $employeeQuery->latest()->get();
+    $employeesGet  = $employeeQuery->latest()->take(5)->get();
     $ecount=$employeeQuery->count();
    
     $attendances = DB::table('attendances')

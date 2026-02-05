@@ -51,7 +51,10 @@ class HrController extends Controller
      */
     public function create()
     {
-                return view('admin.hrs.create');
+        $role = Auth::user()->role; // get current logged-in user's role
+        return view('admin.hrs.create', compact('role'));
+
+                //return view('admin.hrs.create');
 
     }
 
@@ -65,7 +68,7 @@ class HrController extends Controller
         'name' => 'required|string|max:150',
         'email' => 'required|email|unique:users,email',
         'password' => 'required|min:6|confirmed',
-        'gender' => 'nullable|in:male,female,other',
+        'gender' => 'required|in:male,female,other,not_prefer_to_say',
         'mobile_no' => 'nullable|string|max:20',
         'address' => 'nullable|string|max:255',
         'education' => 'nullable|string|max:255',
@@ -123,6 +126,7 @@ class HrController extends Controller
      */
    public function edit($hr_id)
 {
+    
     // 1️⃣ Find the HR record with its related user
     $hr = Hr::with('user')->findOrFail($hr_id);
 
@@ -146,7 +150,7 @@ class HrController extends Controller
         'name' => 'required|string|max:150',
         'email' => 'required|email|unique:users,email,' . $user->id,
         'mobile_no' => 'nullable|string|max:20',
-        'gender' => 'nullable|in:male,female,other',
+        'gender' => 'required|in:male,female,other,not_prefer_to_say',
         'address' => 'nullable|string|max:255',
         'education' => 'nullable|string|max:255',
         'role' => 'required|in:admin,company_owner,hr,employee',
@@ -160,12 +164,12 @@ class HrController extends Controller
         // Delete old profile if exists
         if ($user->profile && file_exists(public_path($user->profile))) {
             unlink(public_path($user->profile));
-        }
+    }
 
         $path = time() . '_' . $profile->getClientOriginalName();
         $profile->move(public_path('uploads/profile'), $path);
         $validated['profile'] = 'uploads/profile/' . $path;
-    }
+}
 
     // 4️⃣ Update user record
     $user->update($validated);

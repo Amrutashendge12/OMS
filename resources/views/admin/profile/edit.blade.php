@@ -42,6 +42,7 @@
                                 <option value="">Select Gender</option>
                                 <option value="male" {{ strtolower(old('gender', $user->gender)) == 'male' ? 'selected' : '' }}>Male</option>
                                 <option value="female" {{ strtolower(old('gender', $user->gender)) == 'female' ? 'selected' : '' }}>Female</option>
+                                <option value="not_prefer_to_say" {{ strtolower(old('gender', $user->gender ?? '')) == 'not_prefer_to_say' ? 'selected' : '' }}>Not Prefer to Say</option>
                             </select>
                             @error('gender') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>

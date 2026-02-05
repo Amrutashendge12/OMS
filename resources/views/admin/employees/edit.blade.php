@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('content')
+@if(auth()->user()->role === 'hr')
+
 <div class="page-content">
     <div class="page-content-wrapper border">
 
@@ -42,6 +44,7 @@
                                 <option value="male" {{ strtolower(old('gender', $employee->user->gender)) == 'male' ? 'selected' : '' }}>Male</option>
                                 <option value="female" {{ strtolower(old('gender', $employee->user->gender)) == 'female' ? 'selected' : '' }}>Female</option>
                                 <option value="other" {{ strtolower(old('gender', $employee->user->gender)) == 'other' ? 'selected' : '' }}>Other</option>
+                                <option value="not_prefer_to_say" {{ strtolower(old('gender', $employee->user->gender )) == 'not_prefer_to_say' ? 'selected' : '' }}>Not Prefer to Say</option>
                             </select>
                             @error('gender') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
@@ -70,6 +73,18 @@
                             <input type="text" name="designation" value="{{ old('designation', $employee->designation) }}" class="form-control" required>
                             @error('designation') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
+                        
+                         <div class="col-md-6 mb-3">
+                            <label>Department</label>
+                            <select name="department" class="form-select">
+                                <option value="">Select Department</option>
+                                <option value="IT" {{ old('department', $employee->department) == 'IT' ? 'selected' : '' }}>IT</option>
+                                <option value="HR" {{ old('department', $employee->department) == 'HR' ? 'selected' : '' }}>HR</option>
+                                <option value="Finance" {{ old('department', $employee->department) == 'Finance' ? 'selected' : '' }}>Finance</option>
+                                <option value="Marketing" {{ old('department', $employee->department) == 'Marketing' ? 'selected' : '' }}>Marketing</option>
+                            </select>
+                            @error('department') <div class="text-danger">{{ $message }}</div> @enderror
+                        </div>
 
                         <!-- Salary -->
                         <div class="col-md-4 mb-3">
@@ -85,37 +100,7 @@
                             @error('join_date') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="col-md-6 mb-3">
-                            <label>Designation</label>
-                            <input type="text" name="designation" value="{{ old('designation', $employee->designation) }}" class="form-control">
-                            @error('designation') <div class="text-danger">{{ $message }}</div> @enderror
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label>Department</label>
-                            <select name="department" class="form-select">
-                                <option value="">Select Department</option>
-                                <option value="IT" {{ old('department', $employee->department) == 'IT' ? 'selected' : '' }}>IT</option>
-                                <option value="HR" {{ old('department', $employee->department) == 'HR' ? 'selected' : '' }}>HR</option>
-                                <option value="Finance" {{ old('department', $employee->department) == 'Finance' ? 'selected' : '' }}>Finance</option>
-                                <option value="Marketing" {{ old('department', $employee->department) == 'Marketing' ? 'selected' : '' }}>Marketing</option>
-                            </select>
-                            @error('department') <div class="text-danger">{{ $message }}</div> @enderror
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label>Salary</label>
-                            <input type="number" step="0.01" name="salary" value="{{ old('salary', $employee->salary) }}" class="form-control">
-                            @error('salary') <div class="text-danger">{{ $message }}</div> @enderror
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label>Join Date</label>
-                            <input type="date" name="join_date" value="{{ old('join_date', $employee->join_date) }}" class="form-control">
-                            @error('join_date') <div class="text-danger">{{ $message }}</div> @enderror
-                        </div>
-
-                        <div class="col-md-6 mb-3">
+                       <div class="col-md-6 mb-3">
                             <label>Exit Date</label>
                             <input type="date" name="exit_date" value="{{ old('exit_date', $employee->exit_date) }}" class="form-control">
                             @error('exit_date') <div class="text-danger">{{ $message }}</div> @enderror
@@ -162,7 +147,18 @@
                 </form>
             </div>
         </div>
-
+         @else
+            {{-- Access denied for admin or other roles --}}
+            <div class="text-center mt-5">
+                <div class="alert alert-danger p-5 rounded shadow-sm">
+                    <h3 class="mb-3">Access Denied</h3>
+                    <p>You are not authorized to access this page.</p>
+                    <div class="d-flex justify-content-center mt-3">
+                        <a href="{{ url('/') }}" class="btn btn-primary mt-3">Go Back Home</a>
+                    </div>
+                </div>
+            </div>
+        @endif 
     </div>
 </div>
 @endsection

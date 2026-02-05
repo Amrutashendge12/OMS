@@ -54,7 +54,10 @@ class EmployeeController extends Controller
      */
    public function create()
     {
-                return view('admin.employees.create');
+        $role = Auth::user()->role; // get logged-in user's role
+        return view('admin.employees.create', compact('role'));
+
+               // return view('admin.employees.create');
 
     }
 
@@ -70,7 +73,7 @@ class EmployeeController extends Controller
             'name' => 'required|string|max:150',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed',
-            'gender' => 'nullable|in:male,female,other',
+            'gender' => 'required|in:male,female,other,not_prefer_to_say',
             'mobile_no' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
             'education' => 'nullable|string|max:255',
@@ -143,10 +146,14 @@ class EmployeeController extends Controller
     public function edit($id)
     {
         // Find the employee with related user info
-        $employee = Employee::with('user', 'hr')->findOrFail($id);
+         $employee = Employee::findOrFail($id);
 
-    
-        return view('admin.employees.edit', compact('employee'));
+        // Get the logged-in user's role
+        $role = Auth::user()->role; // adjust if your role column name is different
+        return view('admin.employees.edit', compact('employee', 'role'));
+        
+        //$employee = Employee::with('user', 'hr')->findOrFail($id);    
+        //return view('admin.employees.edit', compact('employee'));
     }
 
     /**
@@ -161,7 +168,7 @@ class EmployeeController extends Controller
             'name' => 'required|string|max:150',
             'email' => 'required|email|unique:users,email,' . $employee->user->id,
             'password' => 'nullable|min:6|confirmed',
-            'gender' => 'nullable|in:male,female,other',
+            'gender' => 'required|in:male,female,other,not_prefer_to_say',
             'mobile_no' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
             'education' => 'nullable|string|max:255',

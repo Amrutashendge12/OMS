@@ -5,6 +5,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Hash;
+
 
 class ProfileController extends Controller
 {
@@ -27,7 +29,7 @@ class ProfileController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email',
             'mobile_no' => 'nullable|string|max:15',
-            'gender' => 'nullable|string|in:male,female',
+            'gender' => 'required|in:male,female,other,not_prefer_to_say',
             'address' => 'nullable|string',
             'education' => 'nullable|string|max:255',
             'profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -56,6 +58,33 @@ class ProfileController extends Controller
         }
 
         return redirect()->back(); // No changes made
+    }
+
+      /* ------------------ NEW CODE FOR CHANGE PASSWORD ------------------ */
+
+    public function changePassword()
+    {
+        return view('admin.profile.change-password');
+    }
+
+
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required',
+            'new_password' => 'required|min:8|confirmed',
+        ]);
+
+        $user = auth()->user();
+
+        if (!Hash::check($request->current_password, $user->password)) {
+            return back()->withErrors(['current_password' => 'Current password is incorrect']);
+        }
+
+        $user->update(['password' => Hash::make($request->new_password)]);
+
+        // ✅ Add this line
+        return back()->with('success', 'Your password has been changed successfully!');
     }
 
 

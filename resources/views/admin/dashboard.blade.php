@@ -288,7 +288,7 @@
 
       <!-- Dashboard Analytics Section -->
       <div class="row g-4 mb-4 mt-1">
-         <div class="col-lg-6 col-xxl-4">
+         <div class="col-lg-6 col-xxl-12">
             <div class="card shadow h-100">
                <!-- Card header -->
                <div class="card-header border-bottom d-flex justify-content-between align-items-center p-4">

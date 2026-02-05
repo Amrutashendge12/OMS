@@ -26,6 +26,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/profile/index', [ProfileController::class, 'myProfile'])->name('profile.index');
         Route::get('/profile/edit', [ProfileController::class, 'editProfile'])->name('profile.edit');
         Route::post('/profile/update', [ProfileController::class, 'updateProfile'])->name('profile.update');
+
+        Route::get('/change-password', [ProfileController::class, 'changePassword'])->name('password.change');
+        Route::post('/change-password', [ProfileController::class, 'updatePassword'])->name('password.update');
+
         Route::get('/users/inactive', [UserController::class, 'inactive'])->name('users.inactive');
         Route::post('/users/{id}/activate', [UserController::class, 'activate'])->name('users.activate');
         Route::resource('users', UserController::class);

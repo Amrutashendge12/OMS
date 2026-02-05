@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
 @section('content')
+@if($role === 'super_admin')
+
 <div class="page-content">
     <div class="page-content-wrapper border">
 
@@ -40,6 +42,7 @@
                                 <option value="">Select</option>
                                 <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Male</option>
                                 <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Female</option>
+                                <option value="not_prefer_to_say" {{ old('gender') == 'not_prefer_to_say' ? 'selected' : '' }}>Not Prefer to Say</option>
                             </select>
                             @error('gender') <div class="text-danger">{{ $message }}</div> @enderror
                         </div>
@@ -84,6 +87,18 @@
                 </form>
             </div>
         </div>
+        @else
+            {{-- Access denied for admin or other roles --}}
+            <div class="text-center mt-5">
+                <div class="alert alert-danger p-5 rounded shadow-sm">
+                    <h3 class="mb-3">Access Denied</h3>
+                    <p>You are not authorized to access this page.</p>
+                    <div class="d-flex justify-content-center mt-3">
+                        <a href="{{ url('/') }}" class="btn btn-primary mt-3">Go Back Home</a>
+                    </div>
+                </div>
+            </div>
+        @endif 
 
     </div>
 </div>

@@ -26,7 +26,10 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('admin.users.create');
+        $role = Auth::user()->role; // get logged-in user's role
+        return view('admin.users.create', compact('role'));
+
+        //return view('admin.users.create');
     }
 
     /**
@@ -39,7 +42,7 @@ class UserController extends Controller
             'name' => 'required|string|max:150',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed', // password_confirmation required
-            'gender' => 'nullable|in:male,female,other',
+            'gender' => 'required|in:male,female,other,not_prefer_to_say',
             'mobile_no' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
             'education' => 'nullable|string|max:255',
@@ -85,7 +88,9 @@ class UserController extends Controller
      */
     public function edit($id)
     {
+        
         $user = User::findOrFail($id);
+        $role = Auth::user()->role; // Get logged-in user's role
         return view('admin.users.edit', compact('user'));
     }
 
@@ -100,7 +105,7 @@ class UserController extends Controller
             'name' => 'required|string|max:150',
             'email' => 'required|email|unique:users,email,' . $id,
             'mobile_no' => 'nullable|string|max:20',
-            'gender' => 'nullable|in:male,female,other',
+            'gender' => 'required|in:male,female,other,not_prefer_to_say',
             'address' => 'nullable|string|max:255',
             'education' => 'nullable|string|max:255',
             'role' => 'required|in:admin,company_owner,hr,employee',
@@ -145,7 +150,7 @@ class UserController extends Controller
      */
     public function inactive()
     {
-        $users = User::where('status', 0)->paginate(10);
+        $users = User::where('status', 'inactive')->paginate(10);
         return view('admin.users.inactive', compact('users'));
     }
 
@@ -155,7 +160,7 @@ class UserController extends Controller
     public function activate($id)
     {
         $user = User::findOrFail($id);
-        $user->status = 1;
+        $user->status = 'active';
         $user->save();
 
         return redirect()->route('users.inactive')->with('success', 'User activated successfully.');
